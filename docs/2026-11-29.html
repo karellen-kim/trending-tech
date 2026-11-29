@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-29 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-11-29</div>
+<h1><em>29</em> Nov 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">AI 활용에서 코드가 구현 수단을 넘어, 생성한 결과물의 유용성을 가르는 기준으로 부각된다.</p><p class="take-body">전용 이미지 모델의 출력보다 코드로 만든 일러스트가 더 유용하다는 평가는, 생성 방식이 결과물의 쓸모를 좌우할 수 있다는 직접적인 근거다. 차트 플러그인 출시와 Claude 버그 탐색을 내세운 저장소도 코드로 시각물을 만들거나 코드를 점검하는 도구에 관심이 모이는 흐름과 맞닿는다. 다만 제공된 제목과 저장소 이름만으로는 그 유용성이 수정·재현·검증 중 어디에서 나오는지까지 단정할 수 없다.</p><div class="take-refs"><span>근거</span><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">코드로 만드는 AI 일러스트가 전용 이미지 모델로 만든 이미지보다 더 유용하다</a> · <a href="https://simonwillison.net/2026/Nov/28/datasette-charts-pie/" target="_blank" rel="noopener">datasette-charts-pie 0.1a0 출시</a> · <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/4715b671-4a68-4132-b29a-a0ab2050e86f" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://aphyr.com/posts/431-cumulative-measurement-error" target="_blank" rel="noopener">누적 측정 오차</a></div>
+    <div class="item-meta">Aphyr (Kyle Kingsbury)</div>
+  </div>
+  <div class="item-body"><div class="item-summary">45도 지그재그 선분을 배치하는 방법과 측정 과정에서 생기는 오차를 설명하는 글.<br>- 줄로 수평 기준선을 만든 뒤, 기준선을 따라 3피트를 재고 직각 방향으로 같은 거리를 재면 첫 45도 선분을 만들 수 있다.<br>- 직각자를 이용해 90도와 -90도로 번갈아 방향을 바꾸며 총 18개 선분을 만들고, 줄자로 이웃한 평행선들이 실제로 평행한지 확인할 수 있다.<br>- 평평하지 않은 지면, 휘는 말뚝, 시차, 흔들리는 줄자, 줄자가 정확히 수직을 이루지 않아 생기는 코사인 오차 등으로 첫 선분부터 작은 오차가 생긴다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">코드로 만드는 AI 일러스트가 전용 이미지 모델로 만든 이미지보다 더 유용하다</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">텍스트 출력 LLM으로 SVG 포스터를 만들고 코드를 수정해 디자인을 개선한 사례를 소개하는 글이다.<br>- 코드로 정의한 이미지는 사용자나 모델이 코드를 수정할 수 있어, 텍스트 입력·이미지 출력 모델로 반복 수정할 때 생기는 이상 현상을 피할 수 있다고 설명한다.<br>- Gemini 4 Neon에 Kakapo recovery project를 먼저 조사한 뒤 1970년대 그래픽 디자인 스타일의 SVG 홍보 포스터를 만들도록 요청했다.<br>- AI Studio는 SVG를 렌더링하지 않아 시각적 오류를 찾는 데 도움이 필요했고, 이미지 검색을 참고한 카카포 얼굴 수정과 둥근 테두리 안에 들어가지 않는 텍스트 수정 등을 거쳤다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://simonwillison.net/2026/Nov/28/datasette-charts-pie/" target="_blank" rel="noopener">datasette-charts-pie 0.1a0 출시</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">datasette-charts에 네 가지 차트 유형을 추가하는 플러그인 datasette-charts-pie 0.1a0 출시 소식이다.<br>- Pie, Donut, Sunburst, Rose 차트를 제공한다.<br>- Simon Willison은 파이·도넛 차트를 좋아하지 않아 기존 datasette-charts에서 제외했지만, 새 차트 유형을 추가하는 기능을 시험하기 위해 이 플러그인을 만들었다.<br>- 네 가지 차트의 라이브 데모를 Datasette Lite에서 제공한다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-11-28 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" target="_blank" rel="noopener">Audible, 구매한 오디오북의 다운로드 옵션 제거</a></div>
+    <div class="item-meta">1위 · 1416 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Audible이 미국 웹사이트에서 구매한 오디오북을 컴퓨터 파일로 직접 다운로드하는 옵션을 없앴다는 글이다.<br>- 신용카드나 Audible 크레딧으로 구매한 오디오북도 미국 웹사이트에서 직접 다운로드할 수 없으며, Cloud Player로 들으려면 인터넷 연결이 필요하다.<br>- Audible 도움말은 컴퓨터 다운로드에 Windows 10·11용 AudibleSync를 사용하도록 안내하며, 내려받은 파일은 호환 MP3 플레이어나 접근성 기기로 전송해야 재생할 수 있다고 설명한다.<br>- Good e-Reader는 2026년 8월 11일 이 변경을 보도했으며, 캐나다 등 해외 Audible 사이트에는 당시 다운로드 버튼이 남아 있다고 전했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener">작업을 제시하는 방식이 Claude Code의 작동 방식에 영향을 미칠까? 예비 연구</a></div>
+    <div class="item-meta">2위 · 972 pts</div>
+  </div>
+  
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/p-e-w/heretic/issues/601" target="_blank" rel="noopener">작별 인사</a></div>
+    <div class="item-meta">3위 · 1126 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Philipp Emanuel Weidmann이 Heretic 활동 종료와 저장소 보관을 알리고, 프로젝트의 미래와 AI 모델 통제권에 대한 생각을 전한 글.<br>- 저장소를 현재의 높은 품질로 보존하고 이슈·풀 리퀘스트 스팸을 막기 위해 아카이브한다.<br>- 후계자나 특정 인프라를 지정하지 않으며, 기여자들이 Discord·Matrix 등에서 모여 프로젝트의 지속 여부와 방식을 결정하도록 맡긴다.<br>- AI가 세상을 바라보는 렌즈가 되면서 모델 통제권은 표현의 자유에서 사상의 자유 문제로 바뀌며, 그 렌즈를 스스로 형성할 권리가 인간성을 지키는 일이라고 강조한다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter</a></div>
+    <div class="item-meta">28,083</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Claude Code에서 버그 헌팅과 외부 레드팀 작업에 사용하는 독립형 스킬 번들 소개 글이다.<br>- 스킬 85개와 슬래시 명령어 16개를 제공하며, 핵심 취약점 유형 24개에 걸친 공개 보고서 패턴 681개 중 433개는 개별 출처를 확인할 수 있다.<br>- bb-methodology와 redteam-mindset은 5단계 비선형 작업 흐름과 비판적 사고 체계를 제공하고, hunt-* 스킬 58개는 탐지 패턴·페이로드·우회 표·공격 연계 템플릿을 담는다.<br>- M365/Entra, Okta, vCenter, SSL-VPN, SharePoint, 클라우드 IAM의 2024~2026년 CVE 공격 연계와 자격 증명 확보 후 권한 상승을 다루며, 작업 폴더 구성과 Burp MCP 통합을 지원한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></div>
+    <div class="item-meta">329,612</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Superpowers는 조합 가능한 스킬과 초기 지침을 기반으로 코딩 에이전트의 소프트웨어 개발 과정을 구성하는 방법론이다.<br>- 에이전트는 바로 코드를 작성하지 않고 사용자의 목적을 질문해 명세를 도출한 뒤, 설계를 읽기 쉬운 짧은 단위로 나눠 제시한다.<br>- 설계 승인 후 구체적인 구현 계획을 작성하며, red/green TDD, YAGNI, DRY를 강조한다.<br>- 사용자가 진행을 지시하면 하위 에이전트들이 개발 작업을 수행하고, 그 결과를 검사·리뷰하는 방식으로 진행한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">jingyaogong/minimind</a></div>
+    <div class="item-meta">72,855</div>
+  </div>
+  <div class="item-body"><div class="item-summary">MiniMind는 약 6,400만 매개변수의 초소형 언어 모델을 처음부터 구현하고 학습하는 오픈소스 프로젝트이자 실습 튜토리얼이다.<br>- 최소 버전의 규모는 GPT-3의 약 1/2,700이며, 단일 NVIDIA 3090에서 SFT 1에포크를 실행하는 데 약 2시간, GPU 대여료 약 3위안이 들었다.<br>- MoE, 데이터 정제, 사전학습, SFT, LoRA, DPO, PPO·GRPO·CISPO, 도구 사용, Agentic RL, 적응형 사고, 모델 증류까지 전체 학습 과정의 코드를 공개한다.<br>- 핵심 알고리즘은 고수준 외부 라이브러리 인터페이스에 의존하지 않고 PyTorch로 직접 구현했으며, Apache 2.0 라이선스로 무료 공개한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></div>
+    <div class="item-meta">212,701</div>
+  </div>
+  <div class="item-body"><div class="item-summary">웹사이트를 AI 에이전트가 활용할 수 있는 깔끔한 마크다운으로 변환하는 Firecrawl의 세 가지 사용 방식을 소개한다.<br>- Firecrawl Local은 단일 바이너리로 실행되며, 데이터베이스·큐·컨테이너 없이 웹 스크래핑·크롤링·매핑을 수행하고 MCP 서버와 로컬 API를 제공한다.<br>- Firecrawl Cloud는 별도 실행 환경 없이 대규모 처리를 지원하며, 검색과 Firecrawl Alexandria의 550개 이상 데이터 제공업체를 활용할 수 있다.<br>- 자체 호스팅은 apps/api의 전체 서버를 자체 인프라에 배포하는 방식으로, 별도의 큐·워커·데이터베이스를 사용한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/nginx/nginx" target="_blank" rel="noopener">nginx/nginx</a></div>
+    <div class="item-meta">33,827</div>
+  </div>
+  <div class="item-body"><div class="item-summary">NGINX의 주요 기능과 라이선스, 초보자를 위한 사용 안내를 소개하는 README다.<br>- 웹 서버, 고성능 로드 밸런서, 리버스 프록시, API 게이트웨이, 콘텐츠 캐시 기능을 제공한다.<br>- 간소화된 2조항 BSD 유사 라이선스로 배포되는 무료 오픈소스 소프트웨어이며, F5가 기업용 배포판·상용 지원·교육을 제공한다.<br>- 설치·빌드·설정·디버깅의 자세한 내용은 공식 문서로 안내하며, README 목차에는 TLS 암호화, 로드 밸런싱, 요청 속도 제한, 콘텐츠 캐싱 등이 포함된다.</div></div>
+</div>
+</div>
+</body>
+</html>
