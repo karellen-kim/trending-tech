@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-30 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-11-30</div>
+<h1><em>30</em> Nov 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#tech-blog" class="nav-link">기술 블로그</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#papers" class="nav-link">AI / LLM 논문</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">AI 작업을 매번 새로 지시하는 대신, 실행 기록과 작업 방법을 워크플로·스킬로 묶어 재사용하려는 흐름이 드러난다.</p><p class="take-body">에이전트 실행 기록을 타입이 지정된 워크플로로 컴파일하는 연구는 반복 작업의 비용과 시간을 줄이는 데 초점을 둔다. 브랜드에 맞는 다이어그램 제작법과 최근 30일 조사 방식을 스킬로 제공하는 사례까지 함께 보면, 재사용의 대상이 AI가 만든 결과물에서 그 결과를 만드는 작업 절차로 넓어지고 있다.</p><div class="take-refs"><span>근거</span><a href="https://arxiv.org/abs/2611.36322" target="_blank" rel="noopener">에이전트 실행 기록을 타입이 지정된 워크플로로 컴파일해 반복 작업의 실행 비용과 시간 줄이기</a> · <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design: 브랜드에 맞는 다이어그램 제작 스킬</a> · <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/dd220faa-85ea-4e0a-9ee3-f9f01b2ccddf" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="tech-blog">
+  <div class="section-header">
+    <span class="section-icon">TECH</span>
+    <span class="section-title">기술 블로그</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.databricks.com/blog/retention-context-trust-turning-observability-data-business-impact" target="_blank" rel="noopener">보존, 맥락, 신뢰: 관측 데이터를 비즈니스 성과로 연결하기</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">관측 플랫폼을 Databricks와 연동해 데이터를 장기 보존하고 장애를 비즈니스 영향과 연결하는 방안을 다룬 글이다.<br>- 관측 데이터를 Zerobus Ingest로 스트리밍해 lakehouse 비용으로 수년간의 이력을 보존하는 구성을 제시한다.<br>- 대부분의 팀은 고비용의 인덱싱 스토리지 때문에 로그를 7~30일만 보관하므로, 서서히 진행되는 문제나 모델 드리프트를 진단할 과거 데이터가 사라진다.<br>- 분리된 관측 데이터와 비즈니스 데이터를 연결해 장애가 영향을 준 주문·매출·고객을 파악하고, 데이터 상태를 시스템 상태와 함께 추적하는 것을 제안한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.datadoghq.com/blog/engineering/distributed-datafusion-metrics-queries/" target="_blank" rel="noopener">Distributed DataFusion으로 AI 워크로드용 메트릭 쿼리 확장하기</a></div>
+    <div class="item-meta">Datadog Engineering</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Datadog이 대규모 AI 분석용 메트릭 쿼리를 처리하기 위해 구축한 분산 실행 모델을 소개하는 글이다.<br>- 수백만 시계열에 걸쳐 테라바이트 규모 데이터를 스캔하는 쿼리와 LLM 분석용으로 수백만 데이터 포인트를 반환하는 쿼리를 지원하기 위해 Apache DataFusion과 Substrait 기반 분산 실행 모델을 구축하고 출시했다.<br>- 로컬 벤치마크에서 대표 쿼리의 지연 시간이 4코어에서 약 420ms였으나 분산 실행한 16코어에서는 42.2ms로 줄었고, 코어당 성능은 2.5배 개선됐다.<br>- 쿼리 계획과 실행을 분리하고, 각 쿼리를 스캔·필터·프로젝션·조인·집계·합집합 등의 연산으로 구성된 관계 대수로 표현했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn" target="_blank" rel="noopener">수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지</a></div>
+    <div class="item-meta">LY Corp Tech</div>
+  </div>
+  <div class="item-body"><div class="item-summary">과거 수동 검수 사례에서 유사한 텍스트를 찾아 별도 모델 학습 없이 새 텍스트를 분류하는 필터를 소개하는 글입니다.<br>- 입력 텍스트와 유사한 레퍼런스 케이스가 있으면 기존 검수 결과로 분류하고, 없으면 판단을 보류해 후속 필터나 수동 검수자에게 이관합니다.<br>- 처리 과정을 검색, 유사도 재계산, 정책 분류의 세 단계로 나눴습니다.<br>- 다국어 텍스트를 단어 단위로 토큰화한 뒤 토큰 n-gram 집합의 Jaccard 지수로 유사도를 정의하며, 의미가 비슷해도 표현이 전혀 다르면 유사하지 않은 것으로 봅니다.</div></div>
+</div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">4개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/" target="_blank" rel="noopener">논문 작성은 더 이상 능력의 지표가 아니다</a></div>
+    <div class="item-meta">Daniel Lemire</div>
+  </div>
+  <div class="item-body"><div class="item-summary">AI로 논문 작성이 쉬워지면서 학계의 능력 평가와 연구 방식이 흔들리고 있다는 글이다.<br>- 저자는 과거 생산성이 높은 교수도 연간 충실한 원고 5편 정도를 썼지만, 지금은 AI 에이전트로 그래프·표·논의를 갖춘 PDF 논문을 이틀에 한 편 이상 만들 수 있다고 말한다.<br>- 그럴듯한 논문을 작성하는 일이 더 이상 어렵지 않아 높은 능력의 지표가 되지 못하며, 논문과 박사학위 논문이 주는 위신도 시간이 지나면 사라질 것이라고 주장한다.<br>- 학자는 실제 문제 해결에 집중해야 한다고 강조한다. 암에 관한 논문 작성의 신호 가치는 줄어들 수 있지만, 암을 치료하는 일은 여전히 어려운 과제라고 설명한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post" target="_blank" rel="noopener">post-training과 오픈 모델의 현황에 관한 최근 강연들</a></div>
+    <div class="item-meta">Nathan Lambert</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Interconnects와 새 post-training 비영리단체 Trillium Labs의 연구를 소개한 최근 강연과 핵심 연구 과제를 정리한 글이다.<br>- post-training은 불과 18개월 만에 비교적 가벼운 절차에서 최첨단 모델 발전의 핵심 수단으로 바뀌었다.<br>- 지능의 소유권과 전문 분야에 특화된 효율적인 모델의 post-training이 오픈 모델 경제의 핵심 제공 가치가 되면서, post-training과 오픈 모델의 연관성이 커지고 있다.<br>- 문헌에서 충분히 탐구되지 않은 과제로 컨텍스트 관리를 위한 하네스 설계, 모델의 성격 훈련과 안전·신뢰·확산의 관계, 확장 가능한 공개 데이터 방법을 위한 오픈소스 RL 환경, RL의 추론 효율을 제시한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" target="_blank" rel="noopener">Lenny's Podcast: 코딩은 해결됐다. 이제 무엇을 해야 할까? - Simon Willison</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Simon Willison이 Lenny's Podcast에 두 번째로 출연해 코딩 에이전트 확산으로 지난 12개월간 소프트웨어 엔지니어링이 어떻게 달라졌는지 이야기한 글이다.<br>- 이번 대화는 4월 출연의 후속편으로, 11월 16일에 녹음됐다.<br>- Willison은 무엇을 만들 수 있고 만들어야 하는지 판단하고, 트레이드오프·성능·보안을 검토하는 책임은 여전히 엔지니어에게 있으며, 직접 코드를 입력하는 능력의 비중이 줄고 있다고 말했다.<br>- 그는 자신의 엔지니어링 역량 덕분에 코딩 에이전트를 빠르게 활용할 수 있다며, 기술에 깊이 관여하지 않는 비전문가가 다른 사람도 쓸 만한 소프트웨어를 만드는 미래는 상상하기 어렵다고 말했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Nov/29/sqlite-utils/" target="_blank" rel="noopener">sqlite-utils 4.2.2</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">SQLite 데이터베이스를 다루는 sqlite-utils 4.2.2의 출시 소식이다.<br>- 2026년 11월 29일에 출시됐다.<br>- sqlite-utils는 SQLite 데이터베이스를 조작하는 Python CLI 도구이자 라이브러리다.<br>- 비교적 규모가 큰 버그 수정 릴리스로, Yewan Moon을 비롯한 11명이 기여했다.</div></div>
+</div>
+</div><div class="section" id="papers">
+  <div class="section-header">
+    <span class="section-icon">PAPER</span>
+    <span class="section-title">AI / LLM 논문</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://arxiv.org/abs/2611.36322" target="_blank" rel="noopener">에이전트 실행 기록을 타입이 지정된 워크플로로 컴파일해 반복 작업의 실행 비용과 시간 줄이기</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">성공한 LLM 에이전트 실행 기록을 워크플로로 컴파일해 반복 작업을 저렴하고 빠르게 실행하는 방법을 제안한다.<br>- 워크플로를 방향 그래프로 표현하고, 노드를 계산·도구 호출용 EXECUTE, 그래프에 명시된 후보 중 하나를 선택하는 DECIDE, 개방형 출력을 위한 GENERATE로 구분한다.<br>- 컴파일러 에이전트가 성공한 실행 기록을 그래프로 변환하고, 실행 엔진은 모델 사용이 명시된 노드에서만 모델을 호출하므로 배포 시 에이전트 루프나 그 컨텍스트를 유지하지 않는다.<br>- AppWorld에서 한 에이전트의 기록으로 컴파일한 워크플로가 평가용으로 남겨둔 모든 사례를 해결했으며, 실행당 비용은 98배 낮고 속도는 76배 빨랐다. 컴파일에는 3~5분이 걸렸고 31~50회 실행 후 컴파일 비용을 회수했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://arxiv.org/abs/2611.36210" target="_blank" rel="noopener">빠른 가중치 순환 Transformer</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">고정 크기 KV 메모리를 콘텐츠에 따라 갱신하는 순환 Transformer에 관한 연구.<br>- 시퀀스 병렬 학습 요건을 없애고, FIFO 교체 대신 희소한 콘텐츠 의존적 게이트 방식으로 KV 메모리를 정교화했다.<br>- FineWeb에서 최대 128개 항목까지의 메모리 크기를 시험한 결과, FIFO 기반 순환 Transformer보다 검증 손실이 유의하게 낮았다.<br>- 연상 회상 과제에서는 더 빠르게 학습했고, 건초더미에서 바늘 찾기 과제에서는 FIFO 기반 기준 모델이 실패하는 조건에서도 검색에 성공했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://arxiv.org/abs/2611.37942" target="_blank" rel="noopener">PocketRL: RTX 5090 한 대로 강화학습을 통해 7B 언어 모델 학습하기</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">PocketRL은 CPU 오프로딩 없이 RTX 5090 한 대로 7B 모델을, 네 대로 27B 모델을 학습하는 메모리 효율적인 RLVR 오픈소스 코드베이스다.<br>- ActGRA는 QR 분해로 각 층의 입력 활성값에 맞춘 작은 기저를 만들고 기울기와 옵티마이저 상태를 투영하며, 기존 무작위 투영보다 기울기 정보를 더 많이 보존한다.<br>- 16비트 가중치에 가중치당 0.5바이트를 추가해 반올림 오차를 저장함으로써 작은 업데이트의 손실을 막고, 추론에도 같은 가중치를 사용한다. 두 기법을 결합해 7B 모델 학습 메모리 사용량을 84% 줄였다.<br>- 경쟁력 있는 7B 모델을 RTX 5090 한 대에서 8시간 미만, 4.71달러에 학습했으며, 이는 비교 가능한 모델 학습 비용의 9% 미만이다. 27B 모델의 학습 스텝 비용도 유사 코드베이스보다 77% 이상 줄였다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-11-29 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/" target="_blank" rel="noopener">내가 1유로짜리 이메일 수신함을 팔 수 없는 이유</a></div>
+    <div class="item-meta">1위 · 921 pts</div>
+  </div>
+  
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://bencane.com/posts/2026-11-25-failover-often/" target="_blank" rel="noopener">장애 전환이 제대로 작동하길 원한다면 자주 사용하라</a></div>
+    <div class="item-meta">2위 · 480 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">오랫동안 사용하지 않은 warm standby 환경에서 장애 전환 시 드러날 수 있는 문제를 다룬 글.<br>- 애플리케이션 실행, 인프라 준비, 헬스 체크 통과만으로 실제 트래픽을 받을 준비가 됐다고 보장할 수 없다.<br>- 적절한 유휴 시간 제한이나 최대 연결 수명이 없는 영구 데이터베이스 연결은 장기간 미사용 시 애플리케이션이 모르는 사이 유효하지 않게 될 수 있다.<br>- 유휴 기간에 의존 시스템·방화벽 규칙·인증 정보가 바뀔 수 있으며, 헬스 체크가 실제 트래픽과 같은 의존 시스템·네트워크 경로·인증 정보를 사용하지 않으면 문제를 놓칠 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.attentionshoppers.net/" target="_blank" rel="noopener">Kmart 고객 여러분께 안내드립니다 – 매장 안내 방송으로 흘러나오던 음악</a></div>
+    <div class="item-meta">3위 · 518 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Kmart 매장에서 재생하던 음악 테이프의 보존 기록과 온라인 재생 컬렉션을 소개하는 글이다.<br>- Tape-Athon Corporation이 Kmart에 매달 새 테이프를 대여했으며, 매장에서는 안내 방송 시스템으로 하루 종일 재생했다. 1991년 12월부터는 Tower Sound &amp; Communications가 공급했다.<br>- 1989~1999년 Kmart에서 일한 Mark Davis가 테이프 대부분을 폐기 직전에 구해 Internet Archive에 업로드했다.<br>- 컬렉션은 1973~1992년 테이프를 제공한다. 1990년 월별 카세트는 약 75분 분량이었고, 1992년에는 월별·주별로 약 90분짜리 테이프가 공급됐다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">HKUDS/CLI-Anything</a></div>
+    <div class="item-meta">68,605</div>
+  </div>
+  <div class="item-body"><div class="item-summary">CLI-Anything은 AI 에이전트가 소프트웨어를 사용할 수 있도록 CLI를 만드는 프로젝트다.<br>- CLI-Hub는 `pip install cli-anything-hub`로 설치하며, 커뮤니티가 만든 CLI를 탐색·설치·관리할 수 있다.<br>- 데모에서는 AI 에이전트가 생성된 CLI와 미리보기·실시간 미리보기·실행 궤적 루프를 활용해 CAD 모델, 3D 장면, 다이어그램, 자막 등을 제작한다.<br>- 새로운 CLI 하네스를 기여하거나 지원을 원하는 소프트웨어·서비스를 요청할 수 있으며, 기여가 검토·병합되면 커뮤니티 기여자 권한을 받는다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Cursor 플러그인</a></div>
+    <div class="item-meta">20,540</div>
+  </div>
+  <div class="item-body"><div class="item-summary">개발 도구·프레임워크·SaaS 제품을 위한 공식 Cursor 플러그인을 소개하는 저장소다.<br>- 각 플러그인은 저장소 루트의 독립 디렉터리에 있으며, 자체 `.cursor-plugin/plugin.json` 매니페스트를 갖는다.<br>- Teaching은 역량 매핑·연습 계획·학습 회고를, Continual Learning은 대화 기록을 바탕으로 핵심 불릿만 사용한 AGENTS.md 메모리의 점진적 갱신을 지원한다.<br>- Cursor Team Kit은 CI·코드 리뷰·출시·로컬 자동화·검증 워크플로를 제공하고, Thermos는 심층 보안·정확성 감사와 엄격한 코드 품질 평가, 병렬 하위 에이전트, 선택적 병합 준비 PR 흐름을 제공한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">openvinotoolkit/openvino</a></div>
+    <div class="item-meta">13,246</div>
+  </div>
+  <div class="item-body"><div class="item-summary">OpenVINO는 딥러닝 모델을 최적화하고 배포하는 오픈소스 소프트웨어 툴킷이다.<br>- 컴퓨터 비전, 자동 음성 인식, 생성형 AI, 대규모·소규모 언어 모델을 활용한 자연어 처리 등의 추론 성능을 높인다.<br>- PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, JAX/Flax 모델을 지원하며, Optimum Intel로 Hugging Face Hub의 transformers·diffusers 모델을 직접 통합할 수 있다.<br>- 엣지부터 클라우드까지 배포할 수 있으며, x86·ARM CPU, Intel 내장·외장 GPU, Intel NPU에서 추론을 지원한다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design: 브랜드에 맞는 다이어그램 제작 스킬</a></div>
+    <div class="item-meta">75,963</div>
+  </div>
+  <div class="item-body"><div class="item-summary">브랜드 스타일을 반영한 다이어그램을 하나의 HTML + SVG 파일로 만드는 에이전트 스킬 소개.<br>- 52가지 다이어그램 유형을 지원하며, 자연어로 요청하면 에이전트가 유형을 선택하고 계획을 밝힌 뒤 더블클릭으로 열 수 있는 .html 파일을 만든다.<br>- 웹사이트 주소로 온보딩을 요청하면 색상 팔레트와 글꼴을 가져와 이후 다이어그램에 반영한다.<br>- npx skills add cathrynlavery/diagram-design 명령으로 설치하며, Cursor·Claude Code·Codex 등 Agent Skills를 읽는 도구에서 사용할 수 있다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></div>
+    <div class="item-meta">77,959</div>
+  </div>
+  <div class="item-body"><div class="item-summary">여러 플랫폼의 최근 정보를 병렬 검색하고 이용자 반응을 점수화해 요약하는 AI 에이전트 검색 도구 /last30days 소개.<br>- Reddit 추천, X 좋아요, YouTube 자막, TikTok 참여도, 실제 돈이 걸린 Polymarket 확률 등을 검색하고 AI 에이전트가 하나의 브리프로 종합한다.<br>- 별도 설정 없이 Reddit·HN·Polymarket·GitHub를 이용할 수 있으며, 기업 주제에서는 특허 출원과 채용 페이지도 검색한다. 설정 마법사를 통해 X·YouTube·TikTok·arXiv·Techmeme 등을 30초 만에 추가할 수 있다.<br>- Claude Code는 마켓플레이스 설치와 자동 업데이트를 지원하며, Codex·Cursor·Copilot·Gemini CLI 등 50개 이상의 Agent Skills 호스트에서는 npx 명령으로 설치할 수 있다.</div></div>
+</div>
+</div>
+</body>
+</html>
