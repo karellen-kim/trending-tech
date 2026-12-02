@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-02 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-12-02</div>
+<h1><em>02</em> Dec 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#tech-blog" class="nav-link">기술 블로그</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#papers" class="nav-link">AI / LLM 논문</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">에이전트의 전문성을 재사용 가능한 스킬로 만들어 배포하는 흐름이 마켓플레이스에서 디자인·조사 작업으로 구체화되고 있다.</p><p class="take-body">Databricks는 마켓플레이스의 스킬을 에이전트에 전문성을 부여하는 수단으로 제시한다. GitHub 목록에서도 브랜드에 맞는 다이어그램 제작과 최근 30일 조사라는 구체적 작업이 스킬 형태로 등장해, 전문 작업 방식을 에이전트에 붙여 쓰는 배포 단위가 드러난다.</p><div class="take-refs"><span>근거</span><a href="https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills" target="_blank" rel="noopener">Databricks Marketplace 스킬로 에이전트를 전문가로 만드세요</a> · <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design: 브랜드에 맞는 다이어그램을 만드는 에이전트 스킬</a> · <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/64462873-2712-4e82-a451-b63e482efef4" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="tech-blog">
+  <div class="section-header">
+    <span class="section-icon">TECH</span>
+    <span class="section-title">기술 블로그</span>
+    <span class="section-count">8개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" rel="noopener">CellGemma: 세포 반응 예측으로 암 연구 가속화 지원</a></div>
+    <div class="item-meta">Google DeepMind</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Google DeepMind가 후보 치료제에 대한 인간 세포의 반응을 예측하는 개방형 기반 모델 CellGemma를 공개했다.<br>- 인간 세포가 약물에 반응하는 방식을 모델링해 수천 개의 약물과 유전자 표적을 가상으로 스크리닝한다.<br>- 연구자들이 가장 유망한 치료 전략의 우선순위를 정하도록 돕는다.<br>- 학계 파트너들과의 협력으로 기존에 CAR T 면역치료에 저항성을 보이던 종양 세포의 치료 민감도를 높이는 후보 약물을 찾아냈으며, 이를 실험실에서 검증했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Google Antigravity를 활용한 정확한 과학 데이터 큐레이션과 인용 검증</a></div>
+    <div class="item-meta">Google DeepMind</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Google Antigravity가 연구자의 문헌 작업을 지원하는 Scientific Literature 맞춤 기능 2종을 소개한 글이다.<br>- 에이전트 기반 과학 연구 워크벤치인 Antigravity에 새로운 Scientific Literature 맞춤 기능 2종을 도입했다.<br>- 두 기능은 논문과 프리프린트를 다루는 스킬과 시각화 도구 모음인 Scientific Literature 플러그인에서 사용할 수 있다.<br>- 새로운 기능은 엄격한 출처 관리와 추적 가능성을 중심으로 설계됐으며, 연구자가 문서를 검토하는 시간을 줄이는 것을 목표로 한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://blog.cloudflare.com/varlock-joins-cloudflare/" target="_blank" rel="noopener">Varlock이 Cloudflare에 합류합니다</a></div>
+    <div class="item-meta">Cloudflare Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">환경 변수와 시크릿 관리용 오픈소스 도구 Varlock의 Cloudflare 합류와 환경 설정 관리 방식을 소개하는 글이다.<br>- Varlock은 합류 후에도 MIT 라이선스의 오픈소스와 특정 공급업체에 종속되지 않는 도구로 유지되며, 개발도 계속된다.<br>- 양측은 환경 설정을 위한 개방형 표준에 투자하고, Varlock의 접근 방식을 Cloudflare Secrets Store와 Developer Platform 전반에 적용한다.<br>- Varlock은 .env.example을 Git에 커밋하는 .env.schema로 대체하고, JSDoc 스타일 주석으로 타입과 규칙을 선언하며, 새로운 함수 문법으로 외부 비밀 저장소나 암호화된 로컬 파일에서 시크릿을 안전하게 불러온다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.confluent.io/blog/streamhouse-built-for-real-time-engineered-for-trust/" target="_blank" rel="noopener">Streamhouse: 실시간을 위해 구축하고 신뢰를 위해 설계하다</a></div>
+    <div class="item-meta">Confluent Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Confluent Cloud의 Streamhouse 데이터 아키텍처와 이를 뒷받침하는 보안·신뢰 원칙을 소개하는 글.<br>- Streamhouse는 사람·애플리케이션·AI 에이전트가 함께 참조하는 최신의 신뢰할 수 있는 비즈니스 데이터 상태를 유지한다.<br>- Confluent는 Current 콘퍼런스에서 변경 사항을 발생 즉시 포착하고, 처리 중 데이터를 보강하며, 에이전트가 행동하기 전에 원천에서 거버넌스를 적용하는 방식을 시연했다.<br>- Streamhouse는 별도 신제품이 아니라 기존 커넥터·스트림 처리·거버넌스·쿼리 기능으로 구성되며, 데이터 소유권 보장·설계 초기부터의 보안 내재화·검증 가능한 주장을 핵심 원칙으로 삼는다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi" target="_blank" rel="noopener">cellcentric, Databricks AI/BI로 더 많은 팀이 대시보드를 만들도록 지원</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">cellcentric이 엔지니어링·비즈니스 팀의 자체 분석을 지원하기 위해 Tableau 보고 체계를 Databricks AI/BI로 전환한 사례다.<br>- 기존 Tableau에서는 상당한 라이선스 비용에도 대시보드를 실제 게시하는 제작자가 소수였고, 성능도 기대에 미치지 못했다.<br>- Genie Code는 동일한 대시보드를 수작업으로 재구축할 때보다 직접 수행해야 하는 마이그레이션 작업을 90% 이상 줄여, 데이터팀이 동료들의 도입을 지원할 여력을 확보했다.<br>- cellcentric은 향후 AI 에이전트가 대시보드를 만들고 상호작용하는 agentic BI의 기반으로 AI/BI를 활용할 수 있다고 보고 있다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills" target="_blank" rel="noopener">Databricks Marketplace 스킬로 에이전트를 전문가로 만드세요</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Databricks Marketplace에서 공급업체의 전문 지식을 에이전트용 스킬로 공유하는 기능을 소개한 글이다.<br>- 공급업체는 모든 Databricks 고객에게 스킬을 제공할 수 있으며, NVIDIA가 첫 참여 기업이다.<br>- 스킬은 공개 Agent Skills 명세를 따르는 폴더로, SKILL.md와 선택적 참조 파일로 구성된다. 데이터셋 분석, 런북 실행, 학습 작업 설정 등의 지침을 담는다.<br>- 에이전트는 작업에 필요한 스킬만 읽어 컨텍스트 부담을 줄인다. Databricks의 Unity Gateway Skills는 각 스킬을 Unity Catalog의 권한 관리 대상으로 만든다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert" target="_blank" rel="noopener">Aurasell, Lakehouse//RT로 밀리초 단위로 응답하는 AI 영업 에이전트 운영</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Aurasell이 Databricks Data + AI Platform을 기반으로 AI 영업 에이전트를 구축하고 Lakehouse//RT로 응답 성능과 비용을 개선한 사례다.<br>- 잠재 고객 발굴, 영업 파이프라인 관리, 영업 담당자 코칭을 수행하는 에이전트로 여러 GTM 도구를 대체하고, 통합·관리되는 비즈니스 맥락을 제공했다.<br>- 엔지니어 1명이 4~5개월 만에 처음부터 프로덕션까지 구축했으며, Unity Gateway가 모든 에이전트 호출을 적절한 모델로 라우팅해 품질·지연 시간·비용을 조율했다.<br>- Lakehouse//RT로 서빙 비용을 기존의 1/7로 줄이고 평균 쿼리 지연 시간을 1~2초에서 200~300ms로 단축했으며, 데이터 복사 없이 Unity Catalog가 관리하는 레이크하우스 테이블을 직접 조회했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://d2.naver.com/news/4996935" target="_blank" rel="noopener">FE News 26년 12월 소식을 전해드립니다.</a></div>
+    <div class="item-meta">NAVER D2</div>
+  </div>
+  <div class="item-body"><div class="item-summary">2026년 12월 프런트엔드 분야의 성능 개선, 보안 취약점, 개발 도구 업데이트를 소개하는 글이다.<br>- critical-script는 HTML 인라인 스크립트로 번들 실행 전에 API를 요청해 두 페이지의 LCP를 25.2~36.0% 줄였으며, 약 80개 페이지에 적용되고 MIT 라이선스로 공개됐다.<br>- React Server Components에서 인증 없는 원격 코드 실행 취약점이 공개됐으며, 관련 패키지의 수정 버전과 Next.js 16.4.5·15.5.29 이상으로의 업데이트가 안내됐다.<br>- Next.js 16.5 canary의 실험적 Go Route Handler는 CPU 집약적 라우트에서 처리량이 6.6~10.6배 늘었고, TypeScript 7.1 Beta는 7.0 대비 빌드 시간이 13.2~46.6%, 메모리 사용량이 15.8~49.6% 줄었다.</div></div>
+</div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/" target="_blank" rel="noopener">Datasette에서 대용량 CSV 가져오기(Datasette Advent 1일 차)</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Datasette 1.0a46에 추가된 대용량 CSV 가져오기 기능을 소개하는 글이다.<br>- 브라우저 업로드 도구로 크기에 상관없이 CSV·TSV 파일을 Datasette 테이블에 가져올 수 있다.<br>- 파일을 브라우저에서 스트리밍하고 파싱한 뒤 Datasette insert API로 나누어 전송하며, 영상에서는 iNaturalist 관찰 데이터 26,000행을 몇 초 만에 가져온다.<br>- 영상은 패싯을 활용한 데이터 분석과 테이블 열을 선택하고 순서를 바꾸는 새로운 UI도 보여준다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/1/datasette-2/" target="_blank" rel="noopener">datasette 1.0a46</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">데이터 탐색·게시용 오픈소스 도구 datasette 1.0a46의 출시와 새 기능을 소개하는 글.<br>- 이번 알파 버전의 주요 새 기능은 대용량 CSV 가져오기다.<br>- 저자는 크리스마스까지 진행할 예정인 어드벤트 캘린더 시리즈의 첫 영상에서 대용량 CSV 가져오기를 시연한다.<br>- 행 상세 페이지에 해당 행을 참조하는 다대일 외래 키 관계의 행들이 표시되며, 새 다대다 기능과 비슷한 형식을 사용한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">ty 1.0</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Astral의 Python 타입 검사기 ty가 1.0에 도달하고 프로덕션 사용을 권장한다는 소식이다.<br>- ty는 OpenAI의 기본이자 가장 널리 배포된 타입 검사기로, 수백만 줄의 핵심 Python 코드에 적용되고 있다.<br>- OpenAI 내부에서 ty로 전환한 결과, 속도는 중앙값 기준 24배 빨라지고 최대 메모리 사용량은 73% 줄었다.<br>- django-types 패키지를 함께 설치하면 내장된 Django 지원을 사용할 수 있다.</div></div>
+</div>
+</div><div class="section" id="papers">
+  <div class="section-header">
+    <span class="section-icon">PAPER</span>
+    <span class="section-title">AI / LLM 논문</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">Freehand: 에이전트 하네스에도 찾아온 쓰라린 교훈</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">모델의 행동을 미리 정하는 규칙을 최소화한 범용 에이전트 하네스 Freehand의 설계와 성능 평가에 관한 글이다.<br>- Freehand는 모델에 셸, 자체 메모리, 사용량 계측기를 제공하고 나머지는 모델이 결정하게 한다. 기존 하네스는 프롬프트, 도구 구성, 타임아웃, 메모리 압축 기준을 사전에 정한다.<br>- 5개 도메인과 3개 최첨단 모델 계열의 11개 설정 모두에서 각 모델의 공식 하네스인 Codex, Claude Code, Gemini CLI를 능가했다. 평균 점수는 5.1점 높고 비용은 49% 낮았으며, 통제된 비교 재실행에서 다른 하네스들은 17~62% 더 오래 걸렸다.<br>- OpenCode, Pi, DeepSeek Harness와 작업 흐름·타임아웃을 고정한 bash 전용 하네스도 능가했지만, 하위 성능 모델에서는 공식 하네스가 다시 우세했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://arxiv.org/abs/2612.00514" target="_blank" rel="noopener">LFM3 기술 보고서</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">스마트폰·노트북·로봇 등 엣지 기기에서 실행하도록 설계된 멀티모달 모델 제품군 LFM3의 구조와 성능을 소개하는 글이다.<br>- 첫 출시에는 단일 사전학습 백본을 공유하는 2B급 모델 6개가 포함되며, 로컬 에이전트·비전·음성·시청각 이해·파이프라인의 빠른 의사결정을 지원한다.<br>- 하드웨어를 직접 평가 과정에 포함한 자동 탐색으로 구조를 설계했다. 비전 인코더는 Qwen3.5-2B 비전 인코더와 동등한 정확도를 2.2배 적은 연산량으로 달성하고, LiquidCodec은 CPU 단일 스레드에서 실시간의 87배 속도로 음성을 디코딩한다.<br>- 백본은 22조 토큰으로 사전학습하고 문맥 창을 256K 토큰으로 확장했다. 텍스트 모델은 29개 평가 점수 평균 49.4로 Qwen3.5-9B의 47.2를, 비전·언어 모델은 62개 비전 벤치마크 평균 71.4를 기록했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://arxiv.org/abs/2612.00550" target="_blank" rel="noopener">Native Compressed Attention: 비균일 KV 압축을 활용하는 학습 가능한 어텐션</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">기존 모델을 짧게 미세 조정해 청크 단위로 압축한 KV 캐시를 활용하게 하는 Native Compressed Attention(NCA)을 제안한 글이다.<br>- 토큰별로 학습된 점수 산정기가 각 청크의 중요한 토큰을 개별 앵커로 유지하고, 나머지는 블록 요약으로 병합한다. 어텐션 헤드별로는 압축 민감도에 따라 앵커 예산을 다르게 배정한다.<br>- Qwen3-4B-Instruct-2507, Qwen3.5-4B, Nemotron-3-Nano-4B에 각각 2,000스텝 학습과 0.2~1.4%의 추가 파라미터로 적용했으며, prefill과 decode 모두에서 압축된 KV 캐시를 사용한다.<br>- 장문 컨텍스트·장문 추론 벤치마크의 평균 점수에서 세 모델 모두 KV 캐시를 4~8배 압축하면서 비압축 모델과 비슷한 성능을 달성했다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-12-01 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html" target="_blank" rel="noopener">Warren Buffett 별세</a></div>
+    <div class="item-meta">1위 · 1992 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Warren Buffett의 별세 소식과 투자·기부 이력을 다룬 글이다.<br>- 본문에 따르면 Berkshire Hathaway는 Buffett이 화요일 96세로 별세했다고 발표했다.<br>- 약 1,600억 달러의 개인 자산을 쌓았으며, 매수 후 장기 보유 전략을 지지하고 재산의 99%를 자선단체에 기부하겠다고 약속했다.<br>- 2025년 말 Berkshire Hathaway CEO에서 물러났으며, 비보험 사업 부문 부회장이었던 Greg Abel이 후임을 맡았다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo: 빠르고 비용 효율적인 오픈 웨이트 모델</a></div>
+    <div class="item-meta">2위 · 1658 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Amazon이 기업용 에이전트와 소프트웨어 개발 작업을 위해 설계한 추론 모델 Ergo를 공개했다.<br>- 모델 가중치를 완전히 공개해 사용자가 자체 하드웨어에서 실행하거나 자체 데이터로 맞춤화할 수 있다.<br>- 공개한 코딩 벤치마크 7개 모두에서 미국 오픈 웨이트 모델 중 1위, 비교 대상 전체 오픈 웨이트 모델 중 1~2위를 기록했다.<br>- DeepSWE에서 pass@1 74.2, AutomationBench-AA에서 70.0점으로 각각 2위를 기록했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/" target="_blank" rel="noopener">Best Buy, 4K UHD 디스크를 매장 진열대에 다시 선보인다</a></div>
+    <div class="item-meta">3위 · 699 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Best Buy가 영화 디스크 판매를 중단한 지 3년 만에 매장에서 4K Ultra HD Blu-ray 판매를 재개한다는 소식이다.<br>- CEO Jason Bonfig는 11월 24일 실적 발표에서 대부분의 매장에 4K UHD 신작 영화를 다시 들여놓는다고 밝혔다.<br>- 판매 재개는 Christopher Nolan의 The Odyssey를 시작으로 이뤄졌으며, 이 작품의 디스크는 11월 17일 출시됐다.<br>- Bonfig는 실물 미디어에 대한 수집가의 관심 증가가 이번 결정의 배경이라고 설명했으며, 같은 달 14개 매장에 몰입형 음악 매장도 새로 열었다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">HKUDS/CLI-Anything</a></div>
+    <div class="item-meta">69,782</div>
+  </div>
+  <div class="item-body"><div class="item-summary">CLI-Anything은 소프트웨어를 AI 에이전트가 사용할 수 있도록 CLI로 연결하는 프로젝트다.<br>- CLI-Hub는 커뮤니티가 만든 CLI를 탐색·설치·관리하며, `pip install cli-anything-hub`로 설치한다.<br>- 데모에서는 AI 에이전트가 생성된 CLI와 미리보기·실시간 미리보기·실행 궤적 루프를 활용해 CAD 모델, 3D 장면, 다이어그램, 자막 등을 만든다.<br>- 기여자는 새로운 CLI 하네스를 제작해 리뷰와 병합을 거쳐 참여할 수 있으며, 지원을 원하는 소프트웨어나 서비스도 요청할 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Cursor 플러그인</a></div>
+    <div class="item-meta">20,998</div>
+  </div>
+  <div class="item-body"><div class="item-summary">인기 개발 도구·프레임워크·SaaS 제품을 위한 공식 Cursor 플러그인 저장소를 소개하는 글이다.<br>- 각 플러그인은 저장소 루트의 독립 디렉터리로 구성되며, 자체 `.cursor-plugin/plugin.json` 매니페스트를 갖는다.<br>- Teaching은 역량 매핑·연습 계획·학습 회고를 지원하고, Continual Learning은 대화 기록에서 신호가 높은 핵심 항목만 추려 AGENTS.md의 메모리를 점진적으로 갱신한다.<br>- Cursor Team Kit은 CI·코드 리뷰·출시·로컬 자동화·검증 워크플로를 제공하며, Thermos는 심층 보안·정확성 감사, 엄격한 코드 품질 평가, 병렬 하위 에이전트와 선택적 병합 준비 PR 흐름을 지원한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">openvinotoolkit/openvino</a></div>
+    <div class="item-meta">13,560</div>
+  </div>
+  <div class="item-body"><div class="item-summary">OpenVINO는 딥러닝 모델을 최적화하고 배포하기 위한 오픈소스 소프트웨어 툴킷이다.<br>- 컴퓨터 비전, 자동 음성 인식, 생성형 AI, 대규모·소규모 언어 모델을 활용한 자연어 처리 등의 추론 성능을 높인다.<br>- PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, JAX/Flax 모델을 지원하며, Optimum Intel로 Hugging Face Hub의 transformers·diffusers 모델을 직접 통합할 수 있다.<br>- 엣지부터 클라우드까지 배포할 수 있으며, x86·ARM CPU, Intel 내장·외장 GPU, Intel NPU에서 추론을 지원한다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design: 브랜드에 맞는 다이어그램을 만드는 에이전트 스킬</a></div>
+    <div class="item-meta">77,644</div>
+  </div>
+  <div class="item-body"><div class="item-summary">diagram-design은 브랜드에 맞춘 다이어그램을 하나의 독립 실행형 HTML + SVG 파일로 만드는 에이전트 스킬이다.<br>- 54가지 다이어그램 유형을 지원하며, 자연어 요청을 받으면 에이전트가 유형을 고르고 계획을 밝힌 뒤 더블클릭으로 열 수 있는 .html 파일을 작성한다.<br>- 웹사이트 URL로 온보딩하면 색상 팔레트와 글꼴을 가져와 이후 다이어그램에 적용한다.<br>- `npx skills add cathrynlavery/diagram-design`으로 설치하며, Cursor·Claude Code·Codex 등 Agent Skills를 읽는 도구에서 사용할 수 있다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></div>
+    <div class="item-meta">79,368</div>
+  </div>
+  <div class="item-body"><div class="item-summary">여러 플랫폼의 검색 결과를 실제 이용자 반응으로 평가하고 AI가 요약하는 /last30days 스킬 소개.<br>- Reddit 추천, X 좋아요, YouTube 자막, TikTok 참여도, Polymarket 예측 확률 등을 병렬 검색하고 AI 에이전트 심사자가 하나의 브리프로 종합한다.<br>- 별도 설정 없이 Reddit·HN·Polymarket·GitHub를 이용할 수 있으며, 기업 주제에서는 특허 출원과 채용 페이지도 검색한다.<br>- Claude Code에서는 마켓플레이스로 설치하고 자동 업데이트할 수 있으며, Codex·Cursor·Copilot·Gemini CLI 등 50개 이상의 Agent Skills 호스트에서는 npx 명령으로 설치할 수 있다.</div></div>
+</div>
+</div>
+</body>
+</html>
