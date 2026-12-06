@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-06 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-12-06</div>
+<h1><em>06</em> Dec 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#tech-blog" class="nav-link">기술 블로그</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">AI의 작업 공간이 대화창에서 SQLite 분석 도구와 실행 중인 브라우저 안으로 옮겨가고 있다.</p><p class="take-body">공통점은 AI가 기존 도구에 들어가 실제 데이터를 다룬다는 점이다. SQLite 데이터를 탐색하고 차트에 설명 주석을 추가하는 사례와, 에이전트가 실행 중인 Chrome을 제어하며 네트워크·콘솔·성능 정보를 확인하는 도구가 이를 보여준다. (2번, 7번) 여기에 LLM 명령과 API 키 설정까지 Datasette 내부 명령으로 통합한 변화는, AI를 별도로 호출하는 기능에서 기존 작업 환경의 구성요소로 정착시키는 흐름을 뒷받침한다. (3번)</p><div class="take-refs"><span>근거</span><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">Datasette Agent - SQLite 데이터 분석을 위한 AI 어시스턴트(Datasette 대림절 4일 차)</a> · <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp: AI 에이전트를 위한 Chrome DevTools</a> · <a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener">datasette-llm 0.2a0</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/f167be5a-2ebb-4b38-8c10-9f42a644cd4a" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="tech-blog">
+  <div class="section-header">
+    <span class="section-icon">TECH</span>
+    <span class="section-title">기술 블로그</span>
+    <span class="section-count">1개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">최근 암호학 발전에 관한 Anthropic과 OpenAI의 공동 성명</a></div>
+    <div class="item-meta">Anthropic News</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Anthropic과 OpenAI가 미공개 모델 시험 중 발견한 암호 기술의 취약점과 대응 계획을 발표했다.<br>- 두 회사 연구진은 인터넷을 보호하는 일부 암호 기술에서 기존 수학적 취약점을 각각 발견했다. 이는 NIST의 양자내성암호 표준에 영향을 주지 않으며, 대중에게 당장 위협이 되는 것은 아니다.<br>- 발견 즉시 미국 정부에 보고하고 공개 내용과 시점을 협의해 왔다. 두 회사는 해당 취약점을 공유하지 않는 다른 수학적 원리 기반의 양자내성암호로 전환을 가속하자는 정부의 요청을 지지했다.<br>- 자체 시스템의 전환 일정을 수년 뒤에서 2027년 상반기로 앞당기고 있으며, 핵심 시스템은 그보다 일찍 전환을 완료할 계획이다.</div></div>
+</div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">Datasette Agent - SQLite 데이터 분석을 위한 AI 어시스턴트(Datasette 대림절 4일 차)</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">SQLite 데이터베이스의 데이터를 분석하고 탐색하는 Datasette Agent를 영상으로 소개하는 글이다.<br>- Datasette용 AI 어시스턴트인 Datasette Agent가 SQLite에 저장된 데이터의 분석과 탐색을 돕는 모습을 시연한다.<br>- Datasette Charts 연동을 통해 시각화된 데이터의 공백을 설명하는 주석을 차트에 추가하도록 요청하는 사례를 보여준다.<br>- 영상은 agent.datasette.io 미리보기 인스턴스에서 녹화했으며, GitHub로 로그인하면 직접 사용해 볼 수 있다. 인증은 남용을 억제하기 위한 용도다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener">datasette-llm 0.2a0</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">datasette-llm 0.2a0 릴리스에서 추가된 LLM 명령 실행 기능을 소개하는 글.<br>- Datasette Agent를 설치하면 datasette-llm이 의존성으로 설치되고, datasette-llm은 LLM을 함께 설치한다.<br>- 새로 추가된 `datasette llm` 하위 명령으로 모든 표준 LLM 명령을 사용할 수 있으며, `datasette llm keys set openai`로 API 키를 설정할 수 있다.<br>- 이전에는 LLM을 직접 실행해야 했지만, Homebrew나 `uv tool install datasette`로 Datasette를 설치한 뒤 플러그인을 추가한 경우 LLM이 `$PATH`에 없어 실행에 문제가 있었다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener">OpenAI와 Anthropic의 공동 성명 인용</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">OpenAI와 Anthropic이 미공개 모델 시험 중 발견한 암호 기술의 약점에 관한 공동 성명이다.<br>- 두 회사의 연구진은 인터넷을 보호하는 일부 암호 기술의 기반 수학에 원래부터 존재하던 약점을 각각 발견했다.<br>- 발견된 약점은 NIST의 양자내성암호 표준에 영향을 주지 않으며, 대중에게 즉각적인 위협이 되지 않는다.<br>- 두 회사는 해당 약점을 공유하지 않는 다른 수학 원리에 기반한 양자내성암호로의 전환을 가속하자는 정부의 요청을 강력히 지지하며, 이번 약점은 Anthropic의 최근 격자 암호 논문들과도 무관하다고 밝혔다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-12-05 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">최근 암호학 발전에 관한 Anthropic과 OpenAI의 공동 성명</a></div>
+    <div class="item-meta">1위 · 1168 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Anthropic과 OpenAI가 미공개 모델 테스트 중 발견한 암호 기술의 취약점과 양자내성암호 전환 계획을 발표한 글이다.<br>- 두 회사 연구진은 인터넷을 보호하는 일부 암호 기술의 기초 수학에서 기존부터 존재하던 취약점을 각각 발견했으며, 이를 미국 정부에 신속히 보고하고 공개 내용과 시점을 협의해 왔다.<br>- 발견된 취약점은 NIST의 양자내성암호 표준에 영향을 주지 않으며 대중에게 즉각적인 위협은 아니다. Anthropic의 최근 격자 암호 관련 논문과도 무관하다.<br>- 두 회사는 자체 시스템의 양자내성암호 전환을 기존의 수년 뒤 계획에서 2027년 상반기로 앞당기고 있으며, 핵심 시스템은 그보다 일찍 전환을 마칠 예정이다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://tornikeo.com/your-attention-costs-100k/" target="_blank" rel="noopener">당신의 관심은 10만 달러짜리다</a></div>
+    <div class="item-meta">2위 · 1193 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">X에서 자연스럽게 입소문을 탄 듯 보이는 AI 제품 출시의 유료 마케팅 비용을 다룬 글이다.<br>- TypeSafe AI의 Jev, Tavus의 Griffin, Tacit, Truffle 출시가 모두 Doomers AI 홈페이지에 고객 사례로 올라 있다.<br>- 2026년 10월 Hacker News에서 TypeSafe AI의 출시 홍보 비용이 최소 10만 달러였다는 지적이 나왔다. 12월 5일 확인한 Doomers AI의 출시 캠페인 시작 가격은 20만 달러로 두 배가 됐다.<br>- Doomers AI의 요금 가이드에 따르면 X의 기술 분야 크리에이터 광고 단가는 조회수 1,000회당 40~50달러이며, 팔로워 25만 명 초과 계정은 게시물당 2,000~10,000달러 이상을 받는다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" target="_blank" rel="noopener">Google Play Integrity가 대체 운영체제의 접근을 차단하다</a></div>
+    <div class="item-meta">3위 · 847 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Google Play Integrity 요구로 대체 운영체제에서 차량 제어·디지털 신원 앱 이용이 제한되는 사례를 다룬 글이다.<br>- MEETS_DEVICE_INTEGRITY 또는 MEETS_STRONG_INTEGRITY를 요구하는 앱은 Google이 허용한 운영체제에서만 실행할 수 있다.<br>- 2026년 GrapheneOS 사용자들은 Volkswagen 공식 앱으로 차량을 제어할 수 없게 됐다고 보고했다. Volkswagen은 GrapheneOS·LineageOS 같은 커스텀 ROM을 지원하지 않는다고 밝혔다.<br>- EU Digital Identity Wallet의 Android 앱도 Play Integrity를 적용한다. 2025년 2월 사용자들은 LineageOS·GrapheneOS 이용이 차단된다며 공식 코드 저장소에 해당 요구사항을 제거해 달라고 요청했다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></div>
+    <div class="item-meta">52,969</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Strata는 개인 컴퓨터에서 AI 채팅·코딩·이미지 작업을 로컬로 실행하는 무료 오픈소스 도구다.<br>- 계정 없이 데스크톱이나 선호하는 코딩 도구에서 사용할 수 있으며, 호환 모델이 있으면 ISTA-DASLab을 우선 추천하고 다음으로 Unsloth 등 다른 공급자를 권장한다.<br>- Qwen4-35B-A3B 팩은 Compact 11.49GB·12GiB 그래픽카드용, Balanced 22.64GB·24GiB용, Ultra 28.08GB·32GiB용이다. 모든 팩은 6GiB 그래픽카드 또는 메모리 16GiB Mac에서도 실행을 시작할 수 있으며, 메모리가 많을수록 빨라진다.<br>- Tencent Hy4-Flash의 SQ-64·SQ-96·SQ-128은 각각 RAM 64·96·128GiB용이다. SQ-64는 그래픽 메모리 8·12·16GiB를, SQ-96과 SQ-128은 8·12GiB를 지원한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/OpenWorker</a></div>
+    <div class="item-meta">21,148</div>
+  </div>
+  <div class="item-body"><div class="item-summary">일상 업무용 Desktop App과 에이전트 앱 개발용 Harness SDK를 제공하는 OpenWorker 소개 글이다.<br>- Desktop App은 조사, 글쓰기, 코드 검토와 기존 도구를 활용한 작업을 수행하며, 사용자 컴퓨터에서 실행된다.<br>- 클라우드·로컬 모델을 선택하고, 모델 API 키나 Ollama를 연결할 수 있다. 에이전트 권한과 승인이 필요한 작업을 설정하며, 명령은 NVIDIA OpenShell 샌드박스에서 실행할 수 있다.<br>- Desktop App은 자동 업데이트를 지원하는 오픈 베타다. macOS Apple Silicon 버전은 macOS 12 이상을 지원하며 서명·공증을 완료했고, Windows 10/11 x64 버전은 아직 코드 서명이 없어 SmartScreen 경고가 표시된다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp: AI 에이전트를 위한 Chrome DevTools</a></div>
+    <div class="item-meta">61,213</div>
+  </div>
+  <div class="item-body"><div class="item-summary">AI 코딩 에이전트가 실행 중인 Chrome 브라우저를 제어하고 검사하도록 지원하는 chrome-devtools-mcp를 소개한다.<br>- MCP 서버와 CLI로 제공되며, Chrome DevTools의 트레이스 기록과 실행 가능한 성능 인사이트 추출 기능을 제공한다.<br>- 네트워크 요청 분석, 스크린샷 촬영, 소스맵이 적용된 스택 트레이스를 포함한 콘솔 메시지 확인을 지원한다.<br>- Puppeteer로 Chrome 동작을 자동화하고 결과를 자동으로 기다린다. 브라우저 데이터가 MCP 클라이언트에 노출되며, 공식 지원 브라우저는 Google Chrome과 Chrome for Testing이다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">debpalash/VoiceStudio</a></div>
+    <div class="item-meta">124,005</div>
+  </div>
+  <div class="item-body"><div class="item-summary">VoiceStudio는 사용자 기기에서 실행되는 AI 음성 제작 도구다.<br>- 646개 언어로 음성 복제·설계, 영상 번역·더빙, 받아쓰기·전사, 내레이션을 지원한다.<br>- 기본 엔진은 k2-fsa/OmniVoice이며, 모델 관리자에서 수십 가지 다른 엔진을 선택하고 필요한 모델만 내려받을 수 있다.<br>- 소개된 기능은 무료로 개인 하드웨어에서 계정 없이 사용할 수 있으며, Pro와 Cloud는 선택 사항이다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></div>
+    <div class="item-meta">6,800</div>
+  </div>
+  <div class="item-body"><div class="item-summary">폴더 구조를 에이전트 아키텍처로 사용하는 ICM 작업공간을 설계하거나 기존 폴더를 재구성하는 에이전트 스킬이다.<br>- ICM은 번호가 붙은 폴더로 실행 순서를, 폴더 계층으로 컨텍스트 범위를, 일반 마크다운 파일로 상태를 표현해 오케스트레이션 코드를 대체한다.<br>- Build 모드는 작업 설명에서 단계·검사·고정 요소·실행별 요소를 추출해 최소 작업공간을 만들고, Restructure 모드는 기존 파일을 catalog·contract·factory·product·dead로 분류한 뒤 승인받은 이전 계획에 따라 이동하고 검증한다.<br>- 공개 Agent Skills 형식을 따라 SKILL.md를 읽는 Codex, Gemini CLI, Claude Code, Cursor 등의 에이전트에서 사용할 수 있다.</div></div>
+</div>
+</div>
+</body>
+</html>
