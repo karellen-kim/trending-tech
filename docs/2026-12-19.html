@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-19 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-12-19</div>
+<h1><em>19</em> Dec 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#tech-blog" class="nav-link">기술 블로그</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">AI 제품의 최적화 단위가 범용 모델에서 개별 업무의 속도·비용·데이터 표현으로 옮겨가고 있다.</p><p class="take-body">Databricks가 Decisions API를 최첨단 LLM 대비 28배 빠르고 비용은 10분의 1이라고 소개한 것은, 특정 업무에서 모델의 범용성보다 처리 효율을 앞세우는 흐름을 보여준다. Google이 모델 특화로 프로토타이핑을 가속하고 Netflix가 Semantic ID를 생성형 추천에 활용하는 사례도, 모델을 실제 작업과 데이터에 맞추는 설계가 주요 과제로 부상하고 있다는 해석을 뒷받침한다.</p><div class="take-refs"><span>근거</span><a href="https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms" target="_blank" rel="noopener">Databricks Decisions API 정식 출시: 최첨단 LLM보다 28배 빠르고 비용은 10분의 1</a> · <a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">병목을 넘어: Model Specializer로 빠르게 AI 프로토타입 만들기</a> · <a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Semantic IDs를 활용한 Netflix의 생성형 추천</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/f6138242-ca3b-4f09-ae41-d23d5d1b3333" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="tech-blog">
+  <div class="section-header">
+    <span class="section-icon">TECH</span>
+    <span class="section-title">기술 블로그</span>
+    <span class="section-count">11개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://machinelearning.apple.com/research/scaling-laws-speech-models" target="_blank" rel="noopener">음성 전용 언어 모델의 스케일링 법칙</a></div>
+    <div class="item-meta">Apple ML Research</div>
+  </div>
+  <div class="item-body"><div class="item-summary">음성 전용 언어 모델의 연산량·모델 크기·데이터 규모에 따른 성능 변화를 분석한 연구다.<br>- 700만 시간 규모의 음성 코퍼스에서 추출한 데이터로 50개 이상의 모델 구성을 처음부터 학습하고, IsoFLOP 접근법으로 분석했다. 검증 손실이 언어·발성·음향 특성을 평가하는 신뢰할 만한 대리 지표임을 확인했다.<br>- 최적 모델 크기는 연산량 C의 0.70제곱, 최적 데이터 규모는 0.34제곱에 비례했다. 규모가 커질수록 데이터보다 모델 용량을 늘리는 것이 중요한 양상을 보였으며, 텍스트 언어 모델 대비 데이터 효율성이 높아졌다.<br>- 최대 70억 매개변수의 연산 최적화 모델을 학습해 손실을 0.25% 이내의 오차로 예측했고, 텍스트 모델로 초기화한 음성 언어 모델과 동등하거나 더 높은 성능을 달성했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/" target="_blank" rel="noopener">유럽의 검색 데이터 공유 의무화는 왜 사용자의 개인정보 보호를 위협하는가</a></div>
+    <div class="item-meta">Google Research</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Google Research가 유럽의 검색 데이터 공유 의무화에 따른 개인정보 위험을 평가한 글이다.<br>- 유럽의 Digital Markets Act(DMA)는 Google에 유럽 사용자의 검색어, 순위가 매겨진 검색 결과, 클릭·조회 데이터를 다른 검색 엔진과 공유하도록 요구한다.<br>- European Commission이 2026년 7월 지정한 익명화 조치는 k-anonymity나 differential privacy 대신 새롭고 검증되지 않은 접근법을 채택했다.<br>- 연구진은 평가 결과 이 의무화가 유럽 사용자 수백만 명을 심각한 개인정보 위험에 노출하며, 특히 현대 AI 도구의 능력을 고려하면 위험이 크다고 주장한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://research.google/blog/mathematical-proof-discovery-with-gemini/" target="_blank" rel="noopener">Gemini를 활용한 수학적 증명 발견</a></div>
+    <div class="item-meta">Google Research</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Gemini를 활용해 수학과 이론 컴퓨터과학의 미해결 문제에서 얻은 최근 연구 성과를 소개한 글.<br>- Gemini 기반 다중 에이전트 시스템 Cogentic을 활용했으며, 사용 모델로 Gemini 4 Argon·Carbon·Neon을 제시했다.<br>- 근사 Nash 균형의 근사 수준을 1/3에서 1/5로 개선한 성과를 보고했다.<br>- 경로 그래프에 대한 Erdős–Hajnal 추측의 결과를 P₅에서 모든 Pₖ로 확장하고, 그래프 간선 복원 문제에서 Ω(n log n)에서 1000n으로의 개선을 제시했다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">병목을 넘어: Model Specializer로 빠르게 AI 프로토타입 만들기</a></div>
+    <div class="item-meta">Google Research</div>
+  </div>
+  <div class="item-body"><div class="item-summary">도메인 전문가가 자신의 데이터로 LLM을 조정하도록 돕는 실험적 자율 에이전트 연구 시스템 Model Specializer를 소개하는 글이다.<br>- 데이터 자동 점검, 프롬프트 최적화, 파인튜닝을 지원한다.<br>- 머신러닝 엔지니어링 인력 부족으로 탐색적 프로젝트 착수에 수주가 걸리거나 가설 검증이 보류되는 문제를 다룬다.<br>- 독자적인 모델 개발의 방법론적 위험으로 동일 환자의 기록이 학습·테스트 세트에 나뉘는 데이터 누출과 불균형한 연구 데이터셋에서 오해를 부르는 지표를 최적화하는 문제를 제시한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://blog.cloudflare.com/bgp-during-rpki-outage/" target="_blank" rel="noopener">RPKI 장애 당시의 BGP 관측</a></div>
+    <div class="item-meta">Cloudflare Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">RIPE NCC의 RPKI 장애 당시 BGP에서 어떤 일이 있었는지 살펴보는 글이다.<br>- 2026년 11월 18일 RIPE NCC의 RPKI 신뢰 앵커(TA) 인증서 갱신 과정에서 문제가 발생했다.<br>- 인증서의 유효기간은 당일 14:25:43 UTC부터였지만, 게시 절차에는 그보다 이른 14:10:02 UTC에 들어갔다.<br>- 관련 RIPE Labs 글은 프로토콜 변경과 다양한 검증기 구현의 배포가 유사 사고를 완화하는 데 도움이 될 수 있다고 설명했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.confluent.io/blog/introducing-lightning-tables/" target="_blank" rel="noopener">Lightning Tables 소개: 스트림에 바로 물어보세요</a></div>
+    <div class="item-meta">Confluent Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Kafka의 최신 데이터를 SQL로 조회할 수 있게 하는 Lightning Tables를 소개하는 글이다.<br>- Lightning Tables는 Kafka 토픽을 읽기 전용 테이블로 제공하는 완전 관리형 서빙 계층으로, 별도 시스템을 운영할 필요가 없다.<br>- Kafka에 커밋된 새 레코드는 100ms 이내에 쿼리할 수 있으며, 2026년 11월 4일 Current San Francisco에서 AWS 정식 출시를 발표했다.<br>- 기존 Kafka→고속 데이터베이스 구성은 파이프라인과 데이터베이스의 배치 처리로 지연이 발생하고, Kafka·파이프라인·데이터베이스 세 곳에서 스키마 변경을 관리해야 한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable" target="_blank" rel="noopener">Lakebase로 Lakebase의 안정성 높이기</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Lakebase의 가용성 문제를 조사하고 수정안을 제안하는 AI 소프트웨어 팩토리를 구축한 사례다.<br>- 매시간 운영 텔레메트리에서 가용성 저하를 찾아 에이전트가 근본 원인을 조사한다. 별도 에이전트들이 원인을 검증하고, 수정할 근거가 충분하면 작업 에이전트가 pull request를 생성한다.<br>- Lakebase Postgres의 일반 테이블에 조사·증거·판정·테스트 결과를 저장해 에이전트 세션이 끝나도 작업을 이어간다. 트랜잭션 범위의 잠금으로 중복 실행이 같은 사례를 맡지 못하게 한다.<br>- 엔지니어는 같은 데이터베이스에 연결된 Databricks App에서 증거와 원인을 검토하고 피드백을 보낸다. 모든 pull request는 엔지니어의 승인을 거치며, 프로덕션 자동 배포는 하지 않는다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms" target="_blank" rel="noopener">Databricks Decisions API 정식 출시: 최첨단 LLM보다 28배 빠르고 비용은 10분의 1</a></div>
+    <div class="item-meta">Databricks Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">멀티모달 지원을 추가한 Databricks Decisions API의 정식 출시와 성능·활용 방식을 소개하는 글이다.<br>- Gemini 3.8 Flash, GPT-6 Luna, Claude Haiku 5.5보다 28배 빠르고 비용은 10분의 1이며 정확도도 더 높다고 설명한다. 지연 시간 중앙값은 70ms다.<br>- 분류·점수 산정·라우팅에 특화되어 있으며, 고객들은 요청 라우팅, 사기 위험 탐지, 에이전트 작업 검증에 활용한다.<br>- 대화형 애플리케이션에서는 REST API로, 관리·통제되는 데이터에 대한 대규모 배치 작업에서는 Databricks SQL로 호출할 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.elastic.co/search-labs/blog/post-quantum-security-how-elastic-is-prepared" target="_blank" rel="noopener">양자 내성 보안: Elastic의 준비 현황과 다음 단계</a></div>
+    <div class="item-meta">Elastic Search Labs</div>
+  </div>
+  
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/" target="_blank" rel="noopener">Code Scanning에 사용자 지정 CodeQL 쿼리 추가하기</a></div>
+    <div class="item-meta">GitHub Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">사용자 지정 CodeQL 쿼리의 활용 목적과 Code Scanning의 분석 방식 및 설정 방법을 설명하는 글이다.<br>- 코드베이스에 특화된 버그 유형을 탐지하려는 경우 사용자 지정 CodeQL 쿼리를 설정하는 것이 유용할 수 있다.<br>- CodeQL은 소스 코드를 파싱해 코드에 관한 정보를 데이터베이스로 만들고, 쿼리를 실행해 취약한 코드 패턴을 찾는다.<br>- 설정 방법은 분석 언어·쿼리 모음·실행 이벤트를 자동 선택하는 Default setup, 저장소에 GitHub Actions 워크플로를 추가하는 Advanced setup, CodeQL CLI를 직접 실행하고 결과를 GitHub에 업로드하는 외부 CI 방식이다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Semantic IDs를 활용한 Netflix의 생성형 추천</a></div>
+    <div class="item-meta">Netflix Tech Blog</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Netflix가 작품 추천과 작품 관련 질의응답을 위해 LLM에 Semantic IDs(SIDs)를 통합하는 두 가지 방식을 비교한 글이다.<br>- SID는 작품의 콘텐츠에서 학습한 코드로 구성되며, 실험에서는 작품마다 4개의 토큰을 사용했다. 시청 이력이 없는 작품도 모델의 콘텐츠 이해와 카탈로그 항목을 연결할 수 있다.<br>- 다양한 글로벌 사용자를 대상으로 한 오프라인 실험에서, SID 토큰을 하나씩 생성하는 자기회귀 방식은 더 높은 추천 품질과 더 낮은 학습 비용을 보였다.<br>- SID의 모든 토큰을 병렬로 생성하는 다중 토큰 예측 방식은 초당 더 많은 요청을 처리했지만 추천 정확도는 더 낮았다.</div></div>
+</div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open" target="_blank" rel="noopener">열린 과학을 제한하는 Anthropic의 가드레일은 AI 위험을 빠르게 키울 것이다</a></div>
+    <div class="item-meta">Nathan Lambert</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Anthropic의 AI 연구 보호 조치와 지식 통제 시도를 비판하는 글이다.<br>- Anthropic 공동창업자이자 Responsible Scaling Officer인 Sam McCandlish가 전날 AI 연구 보호 조치를 보충 설명하는 글을 공개했다.<br>- 저자 Nathan Lambert는 이를 올해 이어진 Anthropic의 최첨단 AI 지식 통제 시도에서 중요한 진전으로 해석한다.<br>- 저자는 Anthropic이 지식을 보유한다고 더 안전한 것은 아니며, 안전 문제는 회사 혼자 해결할 수 없다고 주장한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4" target="_blank" rel="noopener">Looped Transformers, DGX Spark에서의 Qwen4, 그리고 오픈 웨이트 모델의 격차</a></div>
+    <div class="item-meta">Sebastian Raschka</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Ahead of AI의 정기 기술 글과 별도로 게시했던 LLM 관련 짧은 소식을 모은 글이다.<br>- Substack Notes 등에서 공유한 새로운 오픈 웨이트 LLM 출시 소식과 독점 LLM 관련 동향을 다룬다.<br>- 정기 기술 글에 더해 이런 모음 글을 월 1회가량 발행하려 하며, 일부 내용이 서로 이어져 있어 시간순으로 정리했다.<br>- 11월 3일자 아키텍처 모음에서는 10월 한 달 동안 공개된 오픈 LLM 아키텍처 10개를 다룬다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/" target="_blank" rel="noopener">공개 데이터 포털을 검색하고 Datasette로 데이터 가져오기 (Datasette Advent 18일 차)</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Datasette Advent에서 데이터 검색과 가져오기를 위한 새 플러그인 두 가지를 소개했다.<br>- datasette-import-from-url은 CSV·TSV·JSON 데이터의 URL을 붙여넣어 테이블로 가져오는 UI를 제공한다.<br>- datasette-open-data-search는 Socrata 정부 공개 데이터 포털에서 데이터 URL을 검색하고, import-from-url 양식을 미리 채워 가져오기를 시작하도록 연결한다.<br>- 두 플러그인은 브라우저의 Datasette Lite에서 직접 사용해 볼 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/18/datasette-import-from-url/" target="_blank" rel="noopener">datasette-import-from-url 0.1a1</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Datasette 플러그인 datasette-import-from-url 0.1a1 출시를 알리는 글이다.<br>- URL에서 CSV, TSV, JSON 데이터를 Datasette로 가져올 수 있다.<br>- 2026년 12월 18일에 출시 소식이 게시됐다.<br>- 같은 날 Advent 영상에서 시연한 새로운 플러그인 두 개 중 하나다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/18/datasette-open-data-search/" target="_blank" rel="noopener">datasette-open-data-search 0.1a0</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">2026년 12월 18일 공개된 datasette-open-data-search 0.1a0 플러그인 소개 글이다.<br>- Socrata 공공 데이터 포털을 검색할 수 있다.<br>- 데이터셋을 Datasette로 가져올 수 있다.<br>- 같은 날의 advent 영상에서 시연된 새 플러그인 두 개 중 하나다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-12-18 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://project-elyx.github.io/ATor/" target="_blank" rel="noopener">Anna's Archive 토렌트 공유망 긴급도 분류</a></div>
+    <div class="item-meta">1위 · 1312 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Anna's Archive 토렌트 공유망의 상태를 보여주고 시딩 참여를 돕는 실시간 대시보드다.<br>- 시더 수에 따라 토렌트를 Dead(0명), Critical(1~2명), Endangered(3~5명), Healthy(6명 이상)로 구분한다.<br>- Seed Generator는 사용자가 제공할 저장 공간에 맞춰 긴급한 토렌트를 고르며, 위험도·파일 크기·Anna의 시딩 공식에 따른 선택 방식을 제공한다.<br>- 보존에 참여하려면 저장 공간에 맞는 Dead 또는 Critical 토렌트의 마그넷 링크를 복사해 토렌트 클라이언트에 붙여 넣고 시딩을 유지하면 된다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://murugappan.com/long-live-annas-archive/" target="_blank" rel="noopener">Anna's Archive 만세</a></div>
+    <div class="item-meta">2위 · 1249 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Anna's Archive 폐쇄와 Anthropic의 도서 학습을 비교하며 저작권 단속의 이중잣대를 비판하는 글.<br>- 글에 따르면 Anna's Archive는 불법 복제 단속으로 무기한 폐쇄됐으며, 운영자들은 서버 접근 권한을 잃었다.<br>- Anthropic은 Project Panama에서 희귀 도서 수백만 권을 구매해 Claude 학습용으로 스캔했고, 책등을 잘라 재사용이나 보존이 불가능하게 만들었다고 설명한다.<br>- 저자는 Anthropic이 2조 달러 규모 IPO를 앞두고 가벼운 제재만 받았다고 주장하며, 창작자에게 출처 표시나 로열티를 제공하지 않는 AI 기업에 관대한 태도를 비판한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Gemini Helium</a></div>
+    <div class="item-meta">3위 · 758 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">속도·효율·대량 작업 처리에 초점을 맞춘 새 AI 모델 Gemini Helium을 소개하는 글이다.<br>- Gemini Hydrogen보다 출력 토큰을 40% 넘게 적게 사용하면서 최상위 수준의 지능을 제공한다.<br>- 라이브 코딩 비용을 최대 30% 줄이고, 개발자가 안전한 코드를 작성하도록 돕는다.<br>- Gemini API와 Google AI Studio에서 개발에 활용할 수 있으며, Gemini 앱과 Google Search에서도 이용할 수 있다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/google/GNM" target="_blank" rel="noopener">google/GNM</a></div>
+    <div class="item-meta">2,511</div>
+  </div>
+  <div class="item-body"><div class="item-summary">인체의 3D 형상과 외형을 표현하는 파라메트릭 통계 모델 및 인식 기술을 제공하는 GNM 생태계를 소개하는 글이다.<br>- 현재 공개된 GNM Head는 머리와 얼굴의 고정밀 3D 형상을 표현하는 통계 모델이다.<br>- 2026년 12월 17일 공개된 GNM Prediction은 단안 영상 기반 추론 및 모델 피팅 도구 모음으로, GNM 인식 기술의 첫 출시 제품이다.<br>- 생태계는 Apache 2.0 라이선스로 공개되어 비상업적·상업적 용도 모두에 사용할 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a></div>
+    <div class="item-meta">51,906</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Agentic Awesome Skills(AAS)는 AI 코딩 에이전트용 설치형 스킬 라이브러리다.<br>- 3,858개 이상의 스킬을 제공하며, 각 SKILL.md는 PR 검토부터 데이터베이스 마이그레이션 계획까지 작업을 반복 가능한 절차로 안내한다.<br>- Codex, Claude Code, Cursor 등과 호환되며, GitHub CLI로 개별 스킬을 설치하고 특정 릴리스에 고정할 수 있다.<br>- 현재 릴리스는 V22.7.0이다. AAS Core는 로컬 카탈로그 조회, 에이전트의 스킬 선택, 스택 검증, 계획 미리보기를 지원하며 적용·복구 기능은 실험 단계다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener">HiveForensics-AI/knolo-core</a></div>
+    <div class="item-meta">331</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Knolo는 AI 에이전트끼리 지식을 공유하고 사용한 지식의 무결성을 검증하는 공개 프레임워크다.<br>- 지식을 이동 가능한 Knowledge Image 파일로 묶고 다이제스트로 고정해 다른 에이전트가 로컬에 마운트한다. 쿼리는 receipt ID와 상태 루트를 반환하며, 검증은 주장이나 답변의 진실성을 보장하지 않는다.<br>- V6의 KAR는 V5 Knowledge Image와 Committed Evidence Graph에서 최소 근거 집합을 결정론적으로 검색한다.<br>- 6.2.0은 검증 가능한 추적 기록과 함께 제한된 범위의 근거를 검색하는 Knolo Cortex를 추가했다. Knolo 자체는 모델을 호출하거나 에이전트를 실행하지 않는다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/commaai/openpilot" target="_blank" rel="noopener">commaai/openpilot</a></div>
+    <div class="item-meta">66,049</div>
+  </div>
+  <div class="item-body"><div class="item-summary">openpilot의 기능과 차량 사용 요건, 권장 배포 브랜치를 소개하는 글이다.<br>- openpilot은 로봇용 운영체제로, 현재 325종 이상의 지원 차량에서 운전자 보조 시스템을 개선한다.<br>- 차량에서 사용하려면 comma four 기기, openpilot 소프트웨어, 지원 차량, 기기와 차량을 연결할 차량용 하네스가 필요하다. 정식 버전 설치 주소는 openpilot.comma.ai다.<br>- master 등 브랜치를 직접 실행할 수 있지만 사전 빌드된 브랜치 사용을 권장한다. 정식 배포 브랜치는 comma four용 release-mici와 comma 3X용 release-tizi다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog</a></div>
+    <div class="item-meta">10,885</div>
+  </div>
+  <div class="item-body"><div class="item-summary">anarlog는 로컬 저장을 우선하는 오픈소스 AI 회의 메모 앱이다.<br>- Granola의 오픈소스 대안으로, 회의에 봇을 참여시키지 않고 기기 오디오를 듣고 메모를 로컬 SQLite 데이터베이스에 저장한다.<br>- macOS 15 이상에서는 Homebrew나 DMG로 설치할 수 있으며, Windows와 Linux용 빌드는 베타로 제공된다.<br>- 기기 내 전사를 지원하며, 실시간 전사에는 지원되는 Apple Silicon Mac이 필요하다. 내장 Whisper 모델은 Apple Silicon·Windows·Linux에서 배치 방식으로 전사한다.</div></div>
+</div>
+</div>
+</body>
+</html>
