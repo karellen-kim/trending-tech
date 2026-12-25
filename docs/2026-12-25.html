@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 — Trending Tech</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231a1714'/%3E%3Cpolyline points='3,26 10,18 17,22 24,10 29,6' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22,5 29,6 28,13' fill='none' stroke='%23e05c1a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 에디토리얼 팔레트 — 딥그린 헤더 · 골드 악센트 · 크림 구분 띠 */
+    --paper: #fffdf8; --paper-deep: #f6f1e2;
+    --ink: #16211d; --ink-soft: #57544a; --ink-faint: #9a917d;
+    --rule: #e6dfcd; --rule-strong: #ded6c2;
+    --green: #1f3b34; --green-soft: #8fb3a6; --green-mute: #6f9789;
+    --cream: #f7f4e9;
+    /* 기존 규칙이 쓰던 이름을 새 색으로 잇는다 */
+    --accent: #e8c46a; --accent-deep: #b08a2a; --accent-wash: #ece5d3;
+    --serif: "Noto Serif KR", Georgia, serif;
+    --sans: "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+</style>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 0 0 4rem; background: var(--paper); }
+  /* 띠는 화면 폭까지, 글은 안쪽 여백 안에 — 래퍼 없이 요소마다 여백을 준다.
+     shorthand padding 을 쓰는 규칙은 각자 좌우 값을 갖는다 (여기서 주면 덮인다) */
+  .page-meta, h1 { padding-left: 1.15rem; padding-right: 1.15rem; }
+
+  /* ── 상단 바 ── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between;
+    background: var(--green); padding: 1rem 1.15rem 0.2rem; margin-bottom: 0; }
+  .top-bar > span { color: var(--green-mute) !important; }
+  .back-btn { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--green-soft);
+    text-decoration: none; border: none; padding: 0; }
+  .back-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── 페이지 제목 ── */
+  .page-meta { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green-soft); background: var(--green); padding-top: 1.3rem; padding-bottom: 0.5rem; margin-bottom: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 0; color: var(--cream);
+    background: var(--green); padding-bottom: 1.5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+
+  /* ── 섹션 네비게이션 (sticky) ── */
+  .page-nav { position: sticky; top: 0; background: var(--accent-wash); border-bottom: 1px solid var(--green);
+    padding: 0.7rem 1.15rem; margin-bottom: 0; z-index: 20; display: flex; gap: 0.45rem;
+    overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { height: 0; }
+  .nav-link { font-size: 0.71rem; font-weight: 500; color: #3f4b42; text-decoration: none;
+    padding: 0.35rem 0.75rem; border: 1px solid #cfc5ac; border-radius: 999px; background: var(--paper);
+    white-space: nowrap; transition: all 0.12s; }
+  .nav-link:hover { color: var(--green); background: var(--accent-wash); }
+  .nav-link:hover { border-color: var(--green); }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 0; scroll-margin-top: 48px; }
+
+  /* ── 섹션 헤더 ── */
+  .section-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0; padding: 0.8rem 1rem; background: var(--green); }
+  .section-icon { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 600; color: var(--cream); }
+  .section-count { font-family: var(--mono); font-size: 0.63rem; color: var(--green-soft); margin-left: auto; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* ── 하이라이트 섹션 ── */
+  .highlight-section .section-header { background: var(--accent-wash); border-top: 1px solid var(--green); border-bottom: 1px solid var(--green); }
+  .highlight-section .section-icon { color: var(--accent-deep); }
+  .highlight-section .section-title { color: var(--green); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+  .highlight-list { list-style: none; padding: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .highlight-list li { font-family: var(--serif); font-size: 0.85rem; font-weight: 600; color: var(--ink); padding: 0.7rem 1.15rem 0.7rem 2.25rem; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; letter-spacing: -0.015em; }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before { content: ""; position: absolute; left: 1.15rem; top: 1.02rem; width: 7px; height: 7px; border-radius: 4px; background: var(--accent); }
+  .highlight-list li a { color: inherit; text-decoration: none; }
+  .highlight-list li a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+  /* ── 오늘의 해석 ── */
+  .take { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 1.4rem 1rem 1.6rem; }
+  .take-headline { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .take-body { margin-top: 0.85rem; font-size: 0.87rem; line-height: 1.75; color: var(--ink-soft); }
+  .take-refs { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong);
+    font-size: 0.79rem; line-height: 1.85; color: var(--ink-faint); }
+  .take-refs span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-right: 0.6rem; }
+  .take-refs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .take-refs a:hover { text-decoration: underline; }
+
+  /* ── 기간 해석의 핵심 문서 ── */
+  .picks { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule-strong); }
+  .picks-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); }
+  .picks ol { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  .picks li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .picks li a { font-family: var(--serif); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .picks li a:hover { text-decoration: underline; }
+  .pick-why { display: block; font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.3rem;
+    padding-left: 0.65rem; border-left: 2px solid var(--accent); }
+
+  /* ── 꼭 봐야 할 글 ── */
+  .item-star { color: var(--accent-deep); margin-right: 0.35rem; font-size: 0.8rem; }
+  .item.important .item-name a { color: var(--green); }
+
+  /* ── 오디오 리뷰 ── */
+  .audio-block { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+    margin: 0 1rem 1.4rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-wash); }
+  .audio-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .audio-block a { font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 500; }
+  .audio-block a:hover { text-decoration: underline; }
+
+  /* ── 항상 펼쳐진 요약 ── */
+  .item { border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: none; }
+  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem;
+    align-items: baseline; padding: 1rem 1.15rem; }
+  .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.42;
+    letter-spacing: -0.015em; color: var(--ink); min-width: 0;
+    /* 어절을 끊어서라도 줄을 채운다 — 오른쪽이 비는 것보다 낫다는 판단 */
+    word-break: break-all; }
+  .item-name a { color: var(--ink); text-decoration: none; }
+  .item-name a:hover { color: var(--green); }
+  .item-meta { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-faint);
+    letter-spacing: 0.08em; white-space: nowrap; }
+  .item-body { padding: 0 1.15rem 1.2rem; }
+  .community-date { padding: 0.8rem 1.15rem 0; font-size: 0.75rem; color: var(--ink-faint); }
+  .item-summary { font-size: 0.845rem; color: var(--ink-soft); line-height: 1.68; }
+  /* 긴 제목·URL 이 줄바꿈되지 않으면 가로 스크롤이 생긴다 */
+  .item-name, .take-refs, .take-headline, .picks, .section-title { overflow-wrap: anywhere; }
+  /* 한국어는 어절 단위로 끊겨 다음 어절이 안 들어가면 오른쪽이 통째로 빈다.
+     어절 중간에서라도 끊어 줄을 채운다. 영문 고유명사가 갈리는 것은 감수한다. */
+  .take-headline, .take-body, .take-refs, .picks li, .pick-why,
+  .item-summary, .highlight-list li { word-break: break-all; }
+
+  @media (max-width: 600px) {
+    /* 띠는 화면 끝까지 닿아야 하므로 body 에 좌우 여백을 주지 않는다 */
+    body { padding-bottom: 3rem; }
+    .nav-link { padding: 0.32rem 0.66rem; }
+    /* 출처를 제목과 같은 줄에 두면 "Simon Willison" 이 폭을 가져가
+       제목이 356px 중 212px 만 쓰게 된다. 좁은 화면에서는 아래 줄로 내린다. */
+    .item-head { grid-template-columns: 1fr; }
+    .item-head .item-meta { margin-top: 0.45rem; }
+    /* 데스크톱 편집 스타일은 라벨·메타 문자를 10px 안팎으로 잡는다.
+       화면이 가깝고 밀도가 낮은 폰에서는 그 크기가 읽기 어렵다.
+       11.5px(0.72rem) 를 바닥으로 두고, 본문 텍스트도 함께 한 단 올린다. */
+    .page-meta, .section-icon, .section-count, .picks-label, .audio-label,
+    .item-meta, .take-refs span, .item-link, .back-btn { font-size: 0.72rem; }
+    .nav-link { font-size: 0.76rem; }
+    .item-summary { font-size: 0.9rem; }
+    .take-body, .take-refs { font-size: 0.92rem; }
+    .highlight-list li { font-size: 0.92rem; }
+    .picks li { font-size: 0.92rem; }
+    .pick-why { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="./index.html" class="back-btn">&larr; index</a>
+  <span style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em">TRENDING-TECH</span>
+</div>
+<div class="page-meta">2026-12-25</div>
+<h1><em>25</em> Dec 2026</h1>
+<nav class="page-nav"><a href="#highlights" class="nav-link">오늘의 하이라이트</a><a href="#dev-blogs" class="nav-link">개발자 블로그 & SNS</a><a href="#papers" class="nav-link">AI / LLM 논문</a><a href="#hn" class="nav-link">Hacker News</a><a href="#github" class="nav-link">GitHub 트렌딩</a></nav>
+<div class="section highlight-section" id="highlights">
+  <div class="section-header">
+    <span class="section-icon">★</span>
+    <span class="section-title">오늘의 해석</span>
+    
+  </div>
+  <div class="take"><p class="take-headline">AI의 실행 제어와 상태 활용이 모델 주변의 장치가 아니라 모델 내부 구조의 설계 문제로 들어오고 있다.</p><p class="take-body">범용 에이전트의 하네스 자체를 진화·확장·내재화하려는 연구와, 실시간 도구 사용 및 컴퓨터 조작을 단일 전이중 정책으로 다루는 연구가 이 흐름을 보여준다. 레이어 간 공유 KV 캐시에 직접 어텐션을 적용하는 제안도 함께 보면, 제어와 상태를 모델에 어떻게 결합할지가 공통된 설계 쟁점으로 읽힌다.</p><div class="take-refs"><span>근거</span><a href="https://arxiv.org/abs/2612.41368" target="_blank" rel="noopener">RSI-Galaxy: 범용 에이전트를 위한 하네스의 진화·확장·내재화</a> · <a href="https://arxiv.org/abs/2612.40869" target="_blank" rel="noopener">DuplexOne: 단일 전이중 정책을 통한 실시간 도구 사용과 컴퓨터 조작</a> · <a href="https://arxiv.org/abs/2612.40502" target="_blank" rel="noopener">2KB 토큰: 레이어 간 공유 KV 캐시에 직접 어텐션 적용하기</a></div></div><div class="audio-block"><span class="audio-label">오디오 리뷰</span><a href="https://notebook.google.com/notebook/cb53852d-f114-4585-853f-cd6aa1877391" target="_blank" rel="noopener">Gemini Notebook에서 듣기 &rarr;</a></div>
+</div><div class="section" id="dev-blogs">
+  <div class="section-header">
+    <span class="section-icon">DEV</span>
+    <span class="section-title">개발자 블로그 &amp; SNS</span>
+    <span class="section-count">4개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://lemire.me/blog/2026/12/24/open-source-by-invitation/" target="_blank" rel="noopener">초대로 참여하는 오픈 소스</a></div>
+    <div class="item-meta">Daniel Lemire</div>
+  </div>
+  <div class="item-body"><div class="item-summary">과도한 코드 기여 요청에 시달리는 오픈 소스 개발자가 AI 위임의 책임 문제와 직접 프로젝트를 이해하는 일의 의미를 설명한 글.<br>- 매일 너무 많은 풀 리퀘스트를 받아 모든 주의력을 소모하고 있으며, 일부 사람들은 AI에 처리를 위임하라고 제안했다.<br>- 저자는 수백만 명이 사용하는 라이브러리에 AI가 백도어를 넣을 경우의 책임을 우려하며, 자신의 이름이 걸린 프로젝트를 충분히 이해하고 감독하지 않고서는 책임질 수 없다고 말한다.<br>- 오픈 소스는 더 효율적이고 빠른 소프트웨어를 실무 수준의 구현으로 입증하는 연구 활동이었다. 저자는 프로젝트에 대한 이해까지 위임하면 이 활동을 계속할 동기가 사라진다고 설명한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://muratbuffalo.blogspot.com/2026/12/reflex-verifying-real-world-distributed.html" target="_blank" rel="noopener">REFLEX: 정제를 통한 Rust 기반 실세계 분산 시스템 검증</a></div>
+    <div class="item-meta">Murat Demirbas</div>
+  </div>
+  <div class="item-body"><div class="item-summary">성능 최적화가 적용된 실제 Rust 분산 시스템이 추상 명세를 충족함을 증명하는 프레임워크 REFLEX를 소개한다.<br>- 코드나 명세를 서로의 구조에 맞춰 다시 작성하지 않고도 정제 관계를 증명하며, 배치 처리·비동기 I/O·세밀한 잠금 같은 최적화를 허용한다.<br>- Rust용 정형 검증 도구 Verus를 기반으로 하며, 고스트 로그를 사용해 실행 시간 오버헤드를 거의 없애고 사람이 검토해야 하는 범위를 줄인다.<br>- 저자들은 raft-rs, OpenRaft, TiKV의 트랜잭션 계층, smoltcp, libp2p Kademlia, Timely 등 실제 Rust 시스템 6개에 REFLEX를 적용했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/" target="_blank" rel="noopener">내가 Datasette 플러그인을 만들고 배포하는 방법 (Datasette Advent 25일차)</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Simon Willison이 새 Datasette 플러그인을 개발하고 배포하는 전체 과정을 소개한 글이다.<br>- datasette-plugin cookiecutter 템플릿과 GitHub Actions를 사용하고, Claude Code의 도움을 일부 받는다.<br>- 영상에서 만드는 datasette-sparklines는 숫자로 이루어진 JSON 배열을 작은 인라인 차트로 바꿔준다.<br>- 완성된 플러그인은 PyPI에 배포되어 있으며 Datasette Lite에서 사용해 볼 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://simonwillison.net/2026/Dec/24/dbshare-town/" target="_blank" rel="noopener">dbshare.town에서 다른 사람들과 SQLite 데이터베이스 공유하기(Datasette Advent 24일차)</a></div>
+    <div class="item-meta">Simon Willison</div>
+  </div>
+  <div class="item-body"><div class="item-summary">dbshare.town의 SQLite 데이터베이스 공개 방식과 Datasette Lite 연동을 소개하는 글이다.<br>- Alex Garcia가 만든 dbshare.town은 Bluesky의 기반인 AT Protocol을 사용해 SQLite 데이터베이스를 공개한다.<br>- Datasette Advent 24일차 영상에서 Alex가 서비스 작동 방식과 Datasette Lite 연동을 시연한다.<br>- AT Protocol을 활용하므로 Alex는 dbshare.town을 운영하면서도 공유 파일을 직접 호스팅할 필요가 없다.</div></div>
+</div>
+</div><div class="section" id="papers">
+  <div class="section-header">
+    <span class="section-icon">PAPER</span>
+    <span class="section-title">AI / LLM 논문</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://arxiv.org/abs/2612.40869" target="_blank" rel="noopener">DuplexOne: 단일 전이중 정책을 통한 실시간 도구 사용과 컴퓨터 조작</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">연속 음성, 실시간 화면 관찰, 도구 호출, GUI 제어를 통합한 9.5B 규모의 전이중 멀티모달 모델 DuplexOne을 소개하는 글이다.<br>- 음성·화면·도구 호출·GUI 제어를 하나의 실시간 타임라인에서 처리한다.<br>- 추론 강화 에이전트 SFT, 실시간 발화 순서와 끼어들기를 학습하는 전이중 SFT, 실제 Ubuntu 데스크톱에서 환경 피드백을 활용하는 폐루프 온라인 강화학습의 3단계로 훈련한다.<br>- DuplexOne RL은 Full-Duplex-Bench v3 음성 도구 호출에서 Pass@1 55%, Tool F1 94.8%로 공개된 오픈웨이트 기준 모델들을 앞섰다. v1.5 중첩 판별에서는 종합 82.00%로 공개 오픈웨이트 모델 중 1위를 기록하고 GPT-Live-1과 Gemini 4 Live를 넘어섰다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://arxiv.org/abs/2612.41368" target="_blank" rel="noopener">RSI-Galaxy: 범용 에이전트를 위한 하네스의 진화·확장·내재화</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">RSI-Galaxy는 에이전트 하네스의 진화·확장·내재화를 결합한 재귀적 자기 개선 프레임워크다.<br>- Evolve는 고정된 메인 루프에서 Prompt·Plan·Tool·Memory·Compact 모듈을 작업별로 선택해 활성화하고, 횟수가 제한된 Generate → Analyze → Evolve 반복으로 최적화한다. 학습용 작업 풀의 해결 범위는 52.4%에서 79.5%로 증가했다.<br>- Scale은 1,000개 이상의 오픈소스 MCP 서비스를 모아 검증 가능한 10,000개 이상의 작업으로 RSI-Task Galaxy를 구성하고, 다양한 모듈 조합의 RSI-Harness Galaxy를 확장한다.<br>- Internalize는 정적 재시도로 해결하지 못한 어려운 사례를 포함해 효율적으로 성공한 실행 기록을 지도 미세조정으로 단일 범용 에이전트에 증류한다. 별도로 시험 시 ReAct에 진화 방식을 적용하면 DeepSeek-V4.1-Flash-1017에서 AutomationBench·MCPMark Verified·SkillsBench 성과가 각각 6.33·5.51·4.79%p 향상됐고, Codex에서도 평균 4.48%p 향상됐다.</div></div>
+</div><div class="item important">
+  <div class="item-head">
+    <div class="item-name"><span class="item-star" title="꼭 봐야 할 글">★</span><a href="https://arxiv.org/abs/2612.40502" target="_blank" rel="noopener">2KB 토큰: 레이어 간 공유 KV 캐시에 직접 어텐션 적용하기</a></div>
+    <div class="item-meta">arXiv</div>
+  </div>
+  <div class="item-body"><div class="item-summary">토큰별 모든 레이어의 KV 캐시를 하나의 2KB 코드로 압축하고, 복원 없이 직접 어텐션을 수행하는 LLM 추론 기법을 제안한 글이다.<br>- 키와 값을 64~72배 압축한 int4 코드에 fused Triton 커널로 직접 접근한다. 각 레이어는 해당 깊이의 순환 슬라이스만 읽어, 레이어당 메모리 트래픽을 bf16 대비 2.67배 줄인다.<br>- 모델 가중치를 고정한 채 self-distilled KL healing으로 경량 선형 인코더·디코더를 학습한다. Qwen3-4B와 Llama-3.1-8B-Instruct에서 LongBench 8개 과제의 bf16 성능을 98.8~99.3% 유지했으며, SnapKV와 결합하면 정확도 하락 없이 토큰당 1KB까지 줄였다.<br>- 24GB L4 한 대에서 동일 배치 크기의 FlashDecoding bf16보다 디코딩이 빨랐고, 배치 크기를 21~32배 확대했다. 최대 64개의 32k 시퀀스를 동시에 처리했으며, 최대 처리량은 2.0~5.25배 높아졌다.</div></div>
+</div>
+</div><div class="section" id="hn">
+  <div class="section-header">
+    <span class="section-icon">HN</span>
+    <span class="section-title">Hacker News</span>
+    <span class="section-count">3개</span>
+  </div>
+  <div class="community-date">2026-12-24 UTC · 당시 페이지 순위</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" target="_blank" rel="noopener">오픈소스 AI 지지자들, 워싱턴 정책 공방에 대비해 결집</a></div>
+    <div class="item-meta">1위 · 1891 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">오픈소스 AI 지지자들이 장기적인 AI 정책 공방에 대비해 워싱턴에서 연대 조직을 추진하고 있다.<br>- AI 연구자·비영리단체·기술기업들은 새로 출범할 의회에 오픈소스 AI를 알리고, 잘못됐다고 보는 법안에 대응하며 대안을 제시하는 방안을 논의하고 있다.<br>- 이들은 막대한 자금을 확보한 Anthropic과 OpenAI의 커지는 영향력에 맞서려 한다. 주요 우군인 Nvidia와 CEO Jensen Huang이 조사와 의회 감시를 받는 상황에서 다른 지지자들이 나설 여지가 생겼다고 보고 있다.<br>- 과거 Bitcoin Policy Institute였던 Finney Foundation은 지지 세력들을 조직할 Slack 채널을 개설했다. Hugging Face CEO Clément Delangue, DeFi Education Fund, Open Intelligence Foundation과 대표 Matt White 등도 핵심 참여자로 꼽힌다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda" target="_blank" rel="noopener">Jensen Huang, “Nvidia는 이제 프런티어 AI 모델 기업이 될 것”</a></div>
+    <div class="item-meta">2위 · 1269 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Nvidia가 오픈 모델을 중심으로 프런티어 AI 모델 기업으로 나아가겠다는 전략을 밝힌 글이다.<br>- Jensen Huang은 Nvidia가 물리 AI·로보틱스·생물학에서 이미 최전선에 있으며, 언어 분야에서도 최전선을 목표로 한다고 말했다.<br>- Nvidia는 파트너들이 후속 학습을 통해 특화 시스템으로 발전시키는 오픈 모델에 향후 전략을 걸고 있다.<br>- 12월 17일 출시된 Mistral 5 Nano와 Flash는 Mistral과 Nvidia Nemotron 팀이 협력해 Nvidia의 DSX 플랫폼에서 사전 학습했다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://news.ycombinator.com/item?id=51039205" target="_blank" rel="noopener">HN 여러분, 메리 크리스마스</a></div>
+    <div class="item-meta">3위 · 1620 pts</div>
+  </div>
+  <div class="item-body"><div class="item-summary">크리스마스 인사와 함께 Virtual UM66T의 멜로디 ROM 재구성 덤프를 담은 Hacker News 글이다.<br>- 게시물은 1,620점과 댓글 467개를 기록했다.<br>- 덤프의 출처로 Ken Shirriff의 「크리스마스 곡을 재생하는 작은 1980년대 칩 역공학」 글을 명시했다.<br>- 각 워드는 6비트로, 음높이 코드 4비트와 음 길이 2비트로 구성된다. 길이 코드는 00이 8분음표, 01이 4분음표, 10이 2분음표다.</div></div>
+</div>
+</div><div class="section" id="github">
+  <div class="section-header">
+    <span class="section-icon">코드</span>
+    <span class="section-title">GitHub 트렌딩</span>
+    <span class="section-count">5개</span>
+  </div>
+  <div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Thysrael/Horizon</a></div>
+    <div class="item-meta">17,990</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Horizon은 여러 뉴스 소스를 수집·필터링·중복 제거해 영어와 중국어로 일일 브리핑을 생성하는 AI 뉴스 레이더다.<br>- RSS, Hacker News, Reddit, Telegram, X, GitHub, 금융 뉴스 등을 한곳에서 모은다.<br>- Processing Profiles로 콘텐츠별 0~10점 평가 기준과 개별 점수 하한을 설정하고, 프로필별로 중복 보도를 병합한다.<br>- Markdown 프롬프트와 JSON 블록 정의로 요약, 배경, 해결책, 핵심 시사점 등 출력 구성을 맞춤 설정한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">ccch1mneyyy/dsh-Go</a></div>
+    <div class="item-meta">77,559</div>
+  </div>
+  <div class="item-body"><div class="item-summary">dsh-Go는 DeepSeek Harness와 여러 코딩 에이전트를 하나의 앱에서 사용하는 커뮤니티 클라이언트다.<br>- Android·iOS·HarmonyOS·Windows·macOS·Linux를 지원하며, 같은 UI에서 DSH·Claude Code·Codex·Gemini CLI 등으로 전환할 수 있다. Model Channels에 입력한 API 키는 호환 에이전트끼리 공유한다.<br>- Agent Hive는 여러 기기의 에이전트를 벌집 지도에 모으고, 고정된 지휘자 없이 공동 작업판에서 업무를 나누거나 각자 독립적으로 생각하게 한다. 참여 에이전트별 권한과 사용자 승인을 기다리는 명령 대기열도 제공한다.<br>- Companion Room은 기억을 휴대전화에 보관하는 전체 화면 Live2D 공간이다. 컴퓨터에서 Hive 방을 열고 작업 완료를 알리도록 요청할 수 있으며, Simple 모드에서는 추가 모듈을 숨길 수 있다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">alibaba/open-code-review</a></div>
+    <div class="item-meta">61,253</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Open Code Review의 공개 배경과 AI 기반 코드 리뷰 CLI 기능, 평가 방식을 소개하는 글이다.<br>- Alibaba 내부 공식 AI 코드 리뷰 도구에서 출발했으며, 지난 2년간 수만 명의 개발자를 지원하고 수백만 건의 코드 결함을 식별한 뒤 오픈소스 프로젝트로 공개됐다.<br>- 모델 엔드포인트를 설정하면 Git 변경 사항을 LLM으로 검토한다. 에이전트는 전체 파일 읽기, 코드베이스 검색, 다른 변경 파일 확인을 통해 문맥을 파악하고 줄 단위의 구조화된 리뷰 의견을 생성한다.<br>- `ocr scan`은 의미 있는 diff가 없는 파일·디렉터리도 전체 파일 단위로 검토한다. 여러 언어의 실제 오픈소스 PR로 구성된 AACR-Bench로 리뷰 품질을 평가하며, 품질·토큰 사용량·검토 시간의 균형을 조정한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">mlflow/mlflow</a></div>
+    <div class="item-meta">30,295</div>
+  </div>
+  <div class="item-body"><div class="item-summary">에이전트·LLM·ML 모델을 위한 오픈소스 AI 엔지니어링 플랫폼 MLflow를 소개하는 글.<br>- 월간 다운로드가 6,000만 회를 넘으며, 수천 개 조직이 AI를 프로덕션에 배포하는 데 사용한다.<br>- 트레이싱, 평가, 프롬프트 관리·최적화와 함께 비용 및 모델 접근을 관리하는 AI Gateway를 제공한다.<br>- 전체 플랫폼을 Docker·Kubernetes·클라우드의 자체 인프라에 호스팅할 수 있으며, 설정 마법사가 Claude Code·Codex·OpenCode를 통해 앱에 트레이싱을 추가하도록 안내한다.</div></div>
+</div><div class="item">
+  <div class="item-head">
+    <div class="item-name"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">kalil0321/reverse-api-engineer</a></div>
+    <div class="item-meta">11,465</div>
+  </div>
+  <div class="item-body"><div class="item-summary">Reverse API Engineer는 웹사이트가 실제로 사용하는 엔드포인트를 분석해 타입이 지정된 API 클라이언트를 생성하는 도구다.<br>- 웹사이트와 목표를 지정하면 사용자나 AI 에이전트가 브라우저를 조작하고, 네트워크 트래픽을 HAR 파일로 캡처한다.<br>- 설정된 모델이 트래픽을 읽고 Python, JavaScript, TypeScript, Go 등 10개 언어 중 하나로 작동하는 API 클라이언트를 작성한다.<br>- 데스크톱 시연에서는 Airbnb 검색을 뉴욕 숙소 18곳의 가격과 평점을 반환하는 Python 클라이언트로 변환한다.</div></div>
+</div>
+</div>
+</body>
+</html>
